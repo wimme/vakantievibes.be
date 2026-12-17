@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  title: string;
+  description: string;
+  articleClass?: string;
+}
+
+const { title, description, articleClass } = Astro.props;
+---
+
+<Base title={title} description={description} solidHeader>
+  <Breadcrumbs ancestors={[{ label: nl.navigation.home, href: '/' }]} current={title} />
+  <article class:list={['shell', 'information-page', articleClass]}>
+    <h1>{title}</h1>
+    <div class="prose"><slot /></div>
+  </article>
+</Base>

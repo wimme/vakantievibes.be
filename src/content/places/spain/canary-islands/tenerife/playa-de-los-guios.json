@@ -1,0 +1,11 @@
+{
+  "latitude": 28.2474829,
+  "longitude": -16.8405122,
+  "destinationId": "tenerife",
+  "type": "beach",
+  "mapIcon": "beach",
+  "photos": [
+    { "id": "los-gigantes", "url": "https://img.vakantievibes.be/IMG_1351.JPG" },
+    { "id": "los-gigantes-2", "url": "https://img.vakantievibes.be/IMG_1345.JPG" }
+  ]
+}

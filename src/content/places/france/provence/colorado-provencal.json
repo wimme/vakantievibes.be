@@ -1,0 +1,21 @@
+{
+  "latitude": 43.920182,
+  "longitude": 5.498517,
+  "destinationId": "france",
+  "type": "walking",
+  "mapIcon": "pedestrian",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_3193.JPG"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_3192.JPG"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_3199.JPG"
+    }
+  ]
+}

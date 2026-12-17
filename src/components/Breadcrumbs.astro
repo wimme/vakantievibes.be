@@ -1,0 +1,19 @@
+---
+import { nl } from '../i18n/nl';
+
+interface Props {
+  ancestors: { label: string; href: string }[];
+  current: string;
+}
+
+const { ancestors, current } = Astro.props;
+---
+
+<nav class="shell breadcrumbs" aria-label={nl.navigation.breadcrumbs}>
+  <ol>
+    {ancestors.map((ancestor) => (
+      <li><a href={ancestor.href}>{ancestor.label}</a></li>
+    ))}
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>

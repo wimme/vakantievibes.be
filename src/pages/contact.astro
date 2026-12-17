@@ -1,0 +1,113 @@
+---
+import InformationPage from '../components/InformationPage.astro';
+import { Content, frontmatter } from '../content/pages/nl/contact.md';
+import { nl } from '../i18n/nl';
+---
+
+<InformationPage title={frontmatter.title} description={frontmatter.description}>
+  <Content />
+  <form class="contact-form" data-contact-form hidden>
+    <fieldset data-contact-fields>
+      <div>
+        <label for="contact-name">{nl.contact.name}</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="255" required />
+      </div>
+      <div>
+        <label for="contact-email">{nl.contact.email}</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="150" required />
+      </div>
+      <div>
+        <label for="contact-telephone">{nl.contact.telephone}</label>
+        <input id="contact-telephone" name="telephone" type="tel" autocomplete="tel" />
+      </div>
+      <div>
+        <label for="contact-message">{nl.contact.message}</label>
+        <textarea id="contact-message" name="message" rows="6" maxlength="2000" required></textarea>
+      </div>
+      <div>
+        <label for="contact-captcha">{nl.contact.captcha}</label>
+        <img data-contact-captcha alt={nl.contact.captchaAlt} width="200" height="40" />
+        <button class="contact-refresh" type="button" data-contact-refresh>{nl.contact.refreshCaptcha}</button>
+        <input id="contact-captcha" name="captcha" type="text" autocomplete="off" aria-describedby="contact-captcha-help" required />
+        <p id="contact-captcha-help">{nl.contact.captchaHelp}</p>
+      </div>
+    </fieldset>
+    <button class="button" type="submit" data-contact-submit disabled>{nl.contact.submit}</button>
+  </form>
+  <p data-contact-status role="status" aria-live="polite"></p>
+</InformationPage>
+
+<script>
+  import { nl } from '../i18n/nl';
+  import { sendContact } from '../lib/contact';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const image = document.querySelector<HTMLImageElement>('[data-contact-captcha]');
+  const refresh = document.querySelector<HTMLButtonElement>('[data-contact-refresh]');
+  const submit = document.querySelector<HTMLButtonElement>('[data-contact-submit]');
+  const status = document.querySelector<HTMLElement>('[data-contact-status]');
+  const captcha = document.querySelector<HTMLInputElement>('#contact-captcha');
+  const fields = document.querySelector<HTMLFieldSetElement>('[data-contact-fields]');
+
+  if (!form || !image || !refresh || !submit || !status || !captcha || !fields) {
+    console.error('Contact form controls are incomplete.');
+  } else {
+    let captchaReady = false;
+    const loadCaptcha = () => {
+      captchaReady = false;
+      submit.disabled = true;
+      captcha.value = '';
+      status.textContent = '';
+      const url = new URL('/system/captcha.php', location.origin);
+      url.searchParams.set('t', String(Date.now()));
+      image.src = url.href;
+    };
+    image.addEventListener('load', () => {
+      captchaReady = true;
+      submit.disabled = false;
+    });
+    image.addEventListener('error', () => {
+      captchaReady = false;
+      submit.disabled = true;
+      status.textContent = import.meta.env.DEV ? nl.contact.captchaPreviewError : nl.contact.captchaError;
+      console.error('Could not load contact verification image.');
+    });
+    refresh.addEventListener('click', loadCaptcha);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!captchaReady || submit.disabled || !form.reportValidity()) return;
+      const data = new FormData(form);
+      const value = (name: string) => {
+        const entry = data.get(name);
+        if (typeof entry !== 'string') throw new Error(`Missing contact field: ${name}`);
+        return entry.trim();
+      };
+      submit.disabled = true;
+      fields.disabled = true;
+      status.textContent = nl.contact.sending;
+      try {
+        const result = await sendContact({
+          name: value('name'),
+          email: value('email'),
+          telephone: value('telephone'),
+          message: value('message'),
+          captcha: value('captcha'),
+        });
+        if (result === 'success') {
+          form.hidden = true;
+          status.textContent = nl.contact.success;
+        } else {
+          status.textContent = result === 'captcha' ? nl.contact.captchaMismatch : nl.contact.validationError;
+        }
+      } catch (error) {
+        status.textContent = nl.contact.unknownError;
+        console.error('Contact request failed:', error);
+      } finally {
+        submit.disabled = !captchaReady;
+        fields.disabled = false;
+      }
+    });
+    form.hidden = false;
+    loadCaptcha();
+  }
+</script>

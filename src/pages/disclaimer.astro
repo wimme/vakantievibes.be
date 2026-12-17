@@ -1,0 +1,8 @@
+---
+import InformationPage from '../components/InformationPage.astro';
+import { Content, frontmatter } from '../content/pages/nl/disclaimer.md';
+---
+
+<InformationPage title={frontmatter.title} description={frontmatter.description}>
+  <Content />
+</InformationPage>

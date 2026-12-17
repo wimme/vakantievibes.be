@@ -1,0 +1,15 @@
+{
+  "heroImage": "https://img.vakantievibes.be/IMG_6388.HEIC.jpg",
+  "heroAlt": "Het vulkanische landschap van Roques de García op Tenerife",
+  "heroRegion": "Spanje · Canarische Eilanden · Tenerife",
+  "heroCaption": "Roques de García",
+  "featuredDestinationId": "tenerife",
+  "featuredDestinationIds": ["mallorca", "france"],
+  "featuredPlaceIds": ["erjos", "masca", "playa-de-los-guios"],
+  "featuredGuideIds": [
+    "spanje/canarische-eilanden/tenerife/tenerife-noord",
+    "spanje/balearen/mallorca/mallorca-oost",
+    "frankrijk/provence/luberon",
+    "nederland/dordrecht"
+  ]
+}

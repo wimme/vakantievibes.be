@@ -1,0 +1,35 @@
+---
+import type { getPlaces } from '../lib/content';
+import { cardImageSizes, proxyImageSrcset, proxyImageUrl } from '../lib/images';
+import { placeUrl } from '../lib/urls';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  places: Awaited<ReturnType<typeof getPlaces>>;
+  anchors?: Record<string, string>;
+  showKind?: boolean;
+  imageSizes?: string;
+}
+
+const { places, anchors, showKind = false, imageSizes = cardImageSizes } = Astro.props;
+---
+
+<div class="cards">
+  {places.map(({ place, text, destinationText }) => {
+    const cover = place.data.photos[0];
+    return (
+      <article class="card" id={anchors?.[place.id]} data-place-url={placeUrl(text.data.slug)} data-place-type={place.data.type} data-latitude={place.data.latitude} data-longitude={place.data.longitude}>
+        <a class="card-image" href={placeUrl(text.data.slug)} aria-label={text.data.title}>
+          {cover
+            ? <img src={proxyImageUrl(cover.url, 600)} srcset={proxyImageSrcset(cover.url)} sizes={imageSizes} alt={text.data.photoAlt[cover.id]} width="800" height="600" loading="lazy" />
+            : <span class="card-image-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg></span>}
+        </a>
+        <div class="card-content">
+          <p class="card-meta">{showKind && `${nl.home.placeKind} · `}{destinationText.data.title} · {nl.placeTypes[place.data.type]}</p>
+          <h3><a href={placeUrl(text.data.slug)}>{text.data.title}</a></h3>
+          <p>{text.data.description}</p>
+        </div>
+      </article>
+    );
+  })}
+</div>

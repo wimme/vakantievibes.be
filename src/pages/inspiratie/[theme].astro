@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GuideCards from '../../components/GuideCards.astro';
+import PlaceCards from '../../components/PlaceCards.astro';
+import { getGuides, getPlaces } from '../../lib/content';
+import { nl } from '../../i18n/nl';
+
+export async function getStaticPaths() {
+  const [allGuides, allPlaces] = await Promise.all([getGuides(), getPlaces()]);
+  return nl.inspiration.themes.map((theme) => ({
+    params: { theme: theme.slug },
+    props: {
+      theme,
+      guides: allGuides.filter((guide) => guide.data.locale === 'nl' && guide.data.themes.includes(theme.id))
+        .sort((a, b) => b.data.date.localeCompare(a.data.date)),
+      places: allPlaces.filter(({ text, place }) =>
+        text.data.locale === 'nl' && (theme.id === 'walking' && place.data.type === 'walking'
+          || theme.id === 'accommodation' && place.data.type === 'accommodation'),
+      ).sort((a, b) => a.text.data.title.localeCompare(b.text.data.title, nl.lang)).slice(0, 6),
+    },
+  }));
+}
+
+const { theme, guides, places } = Astro.props;
+---
+
+<Base title={theme.title} description={theme.description} solidHeader>
+  <Breadcrumbs ancestors={[
+    { label: nl.navigation.home, href: '/' },
+    { label: nl.inspiration.title, href: '/inspiratie/' },
+  ]} current={theme.title} />
+  <div class="shell guides-index inspiration-page">
+    <h1>{theme.title}</h1>
+    <p>{theme.description}</p>
+    {guides.length > 0 && <section><h2>{nl.inspiration.guides}</h2><GuideCards guides={guides} /></section>}
+    {places.length > 0 && <section><h2>{nl.inspiration.places}</h2><PlaceCards places={places} /></section>}
+    {theme.id === 'walking' && <p><a href="/kaart/soort/wandelen/">{nl.inspiration.allWalking}</a></p>}
+    {theme.id === 'accommodation' && <p><a href="/kaart/soort/overnachten/">{nl.inspiration.allAccommodation}</a></p>}
+    {theme.id === 'travel-tips' && <p><a href="/uitgetest/">{nl.inspiration.partners}</a></p>}
+  </div>
+</Base>

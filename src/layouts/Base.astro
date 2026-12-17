@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+import { nl } from '../i18n/nl';
+import { getDestinations } from '../lib/content';
+import { destinationUrl, destinationsUrl, guidesUrl, mapUrl, searchUrl } from '../lib/urls';
+import Analytics from '../components/Analytics.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  solidHeader?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, solidHeader = false, noindex = false } = Astro.props;
+const release = import.meta.env.SITE_RELEASE === '1';
+const destinations = (await getDestinations()).filter(({ text }) => text.data.locale === 'nl');
+const countries = destinations.filter(({ destination }) => destination.data.type === 'country')
+  .sort((a, b) => a.text.data.title.localeCompare(b.text.data.title, nl.lang));
+const islands = destinations.filter(({ destination }) => destination.data.type === 'island')
+  .sort((a, b) => a.text.data.title.localeCompare(b.text.data.title, nl.lang));
+---
+
+<!doctype html>
+<html lang={nl.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {(!release || noindex) && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="preconnect" href="https://img.vakantievibes.be" />
+    <link rel="alternate" type="application/rss+xml" title={nl.guides.feedTitle} href="/feed.xml" />
+    <title>{title} | VakantieVibes</title>
+  </head>
+  <body>
+    <header class:list={['site-header', { 'site-header-solid': solidHeader }]}>
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label={nl.navigation.homeLabel}>
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M68.357 55.646c13.223 7.572 21.797 8.13 21.797 8.13C88.195 52.448 78.996 41.252 75.35 39.084c-3.539-2.104-7.491-2.71-11.31-2.23 2.356-1.292 5.014-2.902 7.951-4.911 11.622-7.947 17.218-16.424 17.218-16.424-10.21-2.932-18.269-1.075-25.092 3.706-3.592 2.518-6.83 5.856-9.132 9.938-.144-3.361-1.055-6.711-2.929-10.029C50.261 15.95 41.173 5.839 33.979 5.999c0 0-.797 9.326 5.544 20.927.842 1.538 1.674 2.886 2.49 4.076-1.621-.439-3.381-.737-5.287-.881-4.231-.32-18.77-.253-26.88 7.893 0 0 7.34 4.467 22.511 5.865 2.031.188 3.874.31 5.55.382-2.077 1.328-3.968 2.879-5.636 4.577-5.891 5.993-9.072 13.704-7.849 24.348 0 0 9.361-4.159 19.196-14.404 3.22-3.354 5.694-6.347 7.592-8.909 1.408 18.116 7.359 31.909 14.594 40.515 0 0 2.474 3.616 8.55 3.616 4.118 0 6.231-3.616 6.231-3.616-9.057-10.325-19.967-23.772-23.663-42.407 2.458 2.018 6.084 4.586 11.435 7.622Z"></path>
+          </svg>
+          <span>vakantie<span class="brand-dot">.</span>vibes</span>
+        </a>
+        <nav class="header-nav" aria-label={nl.navigation.mainLabel}>
+          <a class="header-link" href={mapUrl()}>{nl.navigation.map}</a>
+          <details class="header-dropdown">
+            <summary class="header-link">{nl.navigation.destinations}<span class="header-chevron" aria-hidden="true"></span></summary>
+            <div class="header-dropdown-panel">
+              <span class="header-dropdown-heading">{nl.navigation.countries}</span>
+              {countries.map(({ text }) => <a href={destinationUrl(text.data.path)}>{text.data.title}</a>)}
+              {islands.length > 0 && (
+                <>
+                  <span class="header-dropdown-heading">{nl.navigation.islands}</span>
+                  {islands.map(({ text }) => <a href={destinationUrl(text.data.path)}>{text.data.title}</a>)}
+                </>
+              )}
+              <a class="header-dropdown-all" href={destinationsUrl()}>{nl.navigation.allDestinations} <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+          <a class="header-link" href={guidesUrl()}>{nl.navigation.guides}</a>
+        </nav>
+        <a class="header-search" href={searchUrl()} aria-label={nl.navigation.search} title={nl.navigation.search}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+        </a>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <a class="footer-title" href="/" aria-label={nl.navigation.homeLabel}>vakantie.vibes</a>
+            <p>{nl.footer.tagline}</p>
+          </div>
+          <nav class="footer-links" aria-label={nl.footer.explore}>
+            <span class="footer-heading">{nl.footer.explore}</span>
+            <a href={mapUrl()}>{nl.navigation.map}</a>
+            <a href={destinationsUrl()}>{nl.navigation.destinations}</a>
+            <a href={guidesUrl()}>{nl.navigation.guides}</a>
+            <a href="/inspiratie/">{nl.inspiration.title}</a>
+            <a href={searchUrl()}>{nl.navigation.search}</a>
+            <a href="/uitgetest/">{nl.footer.partners}</a>
+          </nav>
+          <nav class="footer-links" aria-label={nl.footer.socialLabel}>
+            <span class="footer-heading">{nl.footer.socialLabel}</span>
+            <a href="https://www.instagram.com/vakantie.vibes/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/vakantievibes" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://github.com/wimme/vakantievibes.be" target="_blank" rel="noopener">GitHub</a>
+            <a href="/feed.xml">{nl.footer.feed}</a>
+          </nav>
+          <nav class="footer-links" aria-label={nl.footer.information}>
+            <span class="footer-heading">{nl.footer.information}</span>
+            <a href="/about/">{nl.footer.about}</a>
+            <a href="/contact/">{nl.footer.contact}</a>
+            <a href="/privacy/">{nl.footer.privacy}</a>
+            <a href="/disclaimer/">{nl.footer.disclaimer}</a>
+            <Analytics />
+          </nav>
+        </div>
+        {!release && <div class="footer-bottom"><p>{nl.footer.development}</p></div>}
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  for (const embed of document.querySelectorAll<HTMLElement>('[data-trail-embed]')) {
+    const button = embed.querySelector<HTMLButtonElement>('[data-trail-load]');
+    const consent = embed.querySelector<HTMLElement>('[data-trail-consent]');
+    const iframe = embed.querySelector<HTMLIFrameElement>('iframe[data-src]');
+    if (!button || !consent || !iframe || !iframe.dataset.src) {
+      console.error('AllTrails consent controls are incomplete.');
+      continue;
+    }
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const source = iframe.dataset.src;
+      if (!source) {
+        console.error('AllTrails source is missing.');
+        return;
+      }
+      iframe.src = source;
+      iframe.hidden = false;
+      consent.hidden = true;
+    });
+  }
+
+  const dropdown = document.querySelector<HTMLDetailsElement>('.header-dropdown');
+  if (dropdown) {
+    const summary = dropdown.querySelector('summary');
+    let openedByHover = false;
+    dropdown.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches && !dropdown.open) {
+        dropdown.open = true;
+        openedByHover = true;
+      }
+    });
+    summary?.addEventListener('click', (event) => {
+      if (openedByHover && dropdown.open && event.detail > 0) {
+        event.preventDefault();
+      }
+      openedByHover = false;
+    });
+    dropdown.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !dropdown.contains(document.activeElement)) {
+        dropdown.open = false;
+        openedByHover = false;
+      }
+    });
+    dropdown.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !dropdown.contains(event.relatedTarget)) {
+        dropdown.open = false;
+        openedByHover = false;
+      }
+    });
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && dropdown.open) {
+        dropdown.open = false;
+        openedByHover = false;
+        summary?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !dropdown.contains(event.target)) {
+        dropdown.open = false;
+        openedByHover = false;
+      }
+    });
+  }
+</script>

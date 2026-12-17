@@ -1,0 +1,37 @@
+{
+  "latitude": 28.40298,
+  "longitude": -16.575698,
+  "destinationId": "tenerife",
+  "type": "walking",
+  "mapIcon": "pedestrian",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_1653.JPG"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_20191218_150606%20-%20Edit.jpg"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_1682.JPG"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://img.vakantievibes.be/IMG_1617.JPG"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://img.vakantievibes.be/IMG_1594.JPG"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://img.vakantievibes.be/IMG_1603.JPG"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://img.vakantievibes.be/IMG_1689.JPG"
+    }
+  ]
+}

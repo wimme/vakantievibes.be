@@ -1,0 +1,2281 @@
+{
+  "posts": {
+    "_drafts/2026-02-28-spanje-zuid.md": {
+      "path": "spanje/andalusië/spanje-zuid",
+      "category": "Spanje/Andalusië",
+      "markers": [
+        {
+          "title": "Alhambra",
+          "position": [
+            37.1742599,
+            -3.584573
+          ],
+          "anchor": "#granada",
+          "icon": "landmark"
+        },
+        {
+          "title": "Catedral de Granada",
+          "position": [
+            37.1764999,
+            -3.5992694
+          ],
+          "anchor": "#granada",
+          "icon": "landmark"
+        },
+        {
+          "title": "Mirador de San Nicolás",
+          "position": [
+            37.1811167,
+            -3.5927794
+          ],
+          "anchor": "#granada",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Cuevas del Sacromonte",
+          "position": [
+            37.1831393,
+            -3.5844092
+          ],
+          "anchor": "#granada",
+          "icon": "museum"
+        },
+        {
+          "title": "Mezquita-Catedral de Córdoba",
+          "position": [
+            37.8789131,
+            -4.779533
+          ],
+          "anchor": "#cordoba",
+          "icon": "landmark"
+        },
+        {
+          "title": "Puente Romano de Córdoba",
+          "position": [
+            37.8767174,
+            -4.7781317
+          ],
+          "anchor": "#cordoba",
+          "icon": "bridge"
+        },
+        {
+          "title": "Alcázar de los Reyes Cristianos",
+          "position": [
+            37.876459,
+            -4.7811799
+          ],
+          "anchor": "#cordoba",
+          "icon": "landmark"
+        },
+        {
+          "title": "Plaza de la Corredera",
+          "position": [
+            37.8835942,
+            -4.7747533
+          ],
+          "anchor": "#cordoba",
+          "icon": "landmark"
+        },
+        {
+          "title": "Palacio de Viana",
+          "position": [
+            37.8886436,
+            -4.7741984
+          ],
+          "anchor": "#cordoba",
+          "icon": "museum"
+        },
+        {
+          "title": "Capilla Mudéjar de San Bartolomé",
+          "position": [
+            37.8796007,
+            -4.7827623
+          ],
+          "anchor": "#cordoba",
+          "icon": "landmark"
+        },
+        {
+          "title": "Medina Azahara",
+          "position": [
+            37.8863754,
+            -4.867851
+          ],
+          "anchor": "#cordoba",
+          "icon": "landmark"
+        },
+        {
+          "title": "Sevilla - Alcázar",
+          "position": [
+            37.3861,
+            -5.9847
+          ],
+          "anchor": "#sevilla",
+          "icon": "town"
+        },
+        {
+          "title": "Málaga - Alcazaba",
+          "position": [
+            36.7213,
+            -3.7456
+          ],
+          "anchor": "#malaga",
+          "icon": "town"
+        },
+        {
+          "title": "Ronda - Pittoresk bergstadje",
+          "position": [
+            36.7413,
+            -5.3289
+          ],
+          "anchor": "#ronda",
+          "icon": "village"
+        },
+        {
+          "title": "Nerja - Grotten & strand",
+          "position": [
+            36.7574,
+            -3.8652
+          ],
+          "anchor": "#nerja",
+          "icon": "beach"
+        },
+        {
+          "title": "Antequera - El Torcal",
+          "position": [
+            37.0186,
+            -4.5753
+          ],
+          "anchor": "#antequera",
+          "icon": "mountain"
+        },
+        {
+          "title": "Frigiliana - Whitewashed village",
+          "position": [
+            36.8139,
+            -3.8701
+          ],
+          "anchor": "#frigiliana",
+          "icon": "village"
+        },
+        {
+          "title": "Castillo de Colomares",
+          "position": [
+            36.7364,
+            -4.2544
+          ],
+          "anchor": "#castillo-de-colomares",
+          "icon": "town"
+        },
+        {
+          "title": "Setenil de las Bodegas",
+          "position": [
+            36.8611,
+            -5.1789
+          ],
+          "anchor": "#setenil",
+          "icon": "village"
+        },
+        {
+          "title": "Caminito del Rey",
+          "position": [
+            36.9128,
+            -4.7677
+          ],
+          "anchor": "#caminito",
+          "icon": "mountain"
+        }
+      ],
+      "galleryImages": [],
+      "embeds": [],
+      "headings": [
+        "andalusië-het-hart-van-zuid-spanje",
+        "hoe-naar-andalusië",
+        "granada",
+        "het-alhambra",
+        "andere-bezienswaardigheden-in-granada",
+        "córdoba",
+        "mezquita",
+        "andere-bezienswaardigheden-in-córdoba",
+        "sevilla",
+        "alcázar",
+        "catedral-y-giralda",
+        "triana-wijk",
+        "plaza-de-españa",
+        "málaga",
+        "alcazaba",
+        "kathedraal",
+        "musea",
+        "ronda",
+        "nerja",
+        "antequera-en-el-torcal",
+        "frigiliana",
+        "castillo-de-colomares",
+        "setenil-de-las-bodegas",
+        "caminito-del-rey",
+        "praktische-tips"
+      ]
+    },
+    "_posts/belgie/2025-10-08-overnachten-bij-de-ijsberen.md": {
+      "path": "belgië/overnachten-bij-de-ijsberen",
+      "category": "België",
+      "markers": [
+        {
+          "title": "Pairi Daiza",
+          "position": [
+            50.584722,
+            3.887222
+          ],
+          "icon": "zoo",
+          "image": "https://img.vakantievibes.be/01.jpg"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_8884.HEIC.jpg",
+        "/IMG_8905.HEIC.jpg",
+        "/IMG_8841.HEIC.jpg",
+        "/IMG_8907.HEIC.jpg",
+        "/IMG_8909.HEIC.jpg",
+        "/IMG_8989.HEIC.jpg",
+        "/IMG_20190804_164856.JPG",
+        "/IMG_2988.HEIC.jpg",
+        "/IMG_20190804_143334.JPG",
+        "/IMG_8823.HEIC.jpg",
+        "/IMG_8915.HEIC.jpg",
+        "/IMG_8916.HEIC.jpg",
+        "/IMG_8918.HEIC.jpg",
+        "/IMG_9010.HEIC.jpg"
+      ],
+      "embeds": [],
+      "headings": [
+        "slapen-bij-de-ijsberen-in-pairi-daiza--onze-ervaring-en-tips",
+        "aankomst-en-inchecken",
+        "de-kamer-met-ijsberenzicht",
+        "eten-in-izba",
+        "de-9-werelden",
+        "pairi-daiza-na-sluitingstijd",
+        "een-ervaring-om-nooit-te-vergeten",
+        "praktische-tips"
+      ]
+    },
+    "_posts/frankrijk/2024-03-17-luberon.md": {
+      "path": "frankrijk/luberon",
+      "category": "Frankrijk",
+      "markers": [
+        {
+          "title": "L'Isle-sur-la-Sorgue",
+          "position": [
+            43.91806,
+            5.052574
+          ],
+          "anchor": "#lisle-sur-la-sorgue",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_2517.JPG"
+        },
+        {
+          "title": "Abdij Notre-Dame de Sénanque",
+          "position": [
+            43.930607,
+            5.188932
+          ],
+          "anchor": "#gordes",
+          "icon": "monument",
+          "image": "https://img.vakantievibes.be/IMG_2692.JPG"
+        },
+        {
+          "title": "Village des Bories",
+          "position": [
+            43.906398,
+            5.180958
+          ],
+          "anchor": "#gordes",
+          "icon": "monument",
+          "image": "https://img.vakantievibes.be/IMG_2682.JPG"
+        },
+        {
+          "title": "Gordes",
+          "position": [
+            43.911361,
+            5.199698
+          ],
+          "anchor": "#gordes",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_2638.JPG"
+        },
+        {
+          "title": "Goult",
+          "position": [
+            43.863819,
+            5.240343
+          ],
+          "anchor": "#goult",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_2765.JPG"
+        },
+        {
+          "title": "Roussillon",
+          "position": [
+            43.902107,
+            5.293839
+          ],
+          "anchor": "#roussillon",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_2829.JPG"
+        },
+        {
+          "title": "Fontaine de Vaucluse",
+          "position": [
+            43.921936,
+            5.127834
+          ],
+          "anchor": "#fontaine-de-vaucluse",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_2968.JPG"
+        },
+        {
+          "title": "Apt",
+          "position": [
+            43.875965,
+            5.396954
+          ],
+          "anchor": "#apt",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_3090.JPG"
+        },
+        {
+          "title": "Saignon",
+          "position": [
+            43.863289,
+            5.429162
+          ],
+          "anchor": "#saignon",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_3133.JPG"
+        },
+        {
+          "title": "Le Colorado Provençal",
+          "position": [
+            43.920182,
+            5.498517
+          ],
+          "anchor": "#le-colorado-provençal-rustrel",
+          "icon": "pedestrian",
+          "image": "https://img.vakantievibes.be/IMG_3193.JPG"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_2517.JPG",
+        "/IMG_2540.JPG",
+        "/IMG_2524.JPG",
+        "/IMG_2560.JPG",
+        "/IMG_2638.JPG",
+        "/IMG_2610.JPG",
+        "/IMG_2614.JPG",
+        "/IMG_2682.JPG",
+        "/IMG_2692.JPG",
+        "/IMG_2765.JPG",
+        "/IMG_2762.JPG",
+        "/IMG_2801.JPG",
+        "/IMG_2819.JPG",
+        "/IMG_2829.JPG",
+        "/IMG_2897.JPG",
+        "/IMG_2923.JPG",
+        "/IMG_2968.JPG",
+        "/IMG_2975.JPG",
+        "/IMG_3069.JPG",
+        "/IMG_3090.JPG",
+        "/IMG_3133.JPG",
+        "/IMG_3115.JPG",
+        "/IMG_3124.JPG",
+        "/IMG_3192.JPG",
+        "/IMG_3193.JPG",
+        "/IMG_3199.JPG"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/france/vaucluse/sentiers-du-maquis-de-gordes?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/france/vaucluse/goult-lumieres?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/france/vaucluse/roussillon-village-et-chemin-des-orcres?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/france/vaucluse/oppidum-de-bondelon-aqueduc-de-galas?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/france/vaucluse/grande-boucle-du-colorado-provencal?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "lisle-sur-la-sorgue",
+        "gordes",
+        "goult",
+        "roussillon",
+        "fontaine-de-vaucluse",
+        "apt",
+        "saignon",
+        "le-colorado-provençal-rustrel",
+        "en-verder"
+      ]
+    },
+    "_posts/frankrijk/2024-03-25-vaucluse.md": {
+      "path": "frankrijk/vaucluse",
+      "category": "Frankrijk",
+      "markers": [
+        {
+          "title": "Mornas",
+          "position": [
+            44.202016,
+            4.72856
+          ],
+          "anchor": "#mornas-een-tijdloos-bolwerk",
+          "icon": "castle",
+          "image": "https://img.vakantievibes.be/IMG_2341.JPG"
+        },
+        {
+          "title": "Avignon",
+          "position": [
+            43.951096,
+            4.806635
+          ],
+          "anchor": "#avignon-de-stad-van-de-pausen",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_2506.JPG"
+        },
+        {
+          "title": "Orange",
+          "position": [
+            44.136147,
+            4.808613
+          ],
+          "anchor": "#orange-romeinse-pracht",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_2133.JPG"
+        },
+        {
+          "title": "Pernes-les-Fontaines",
+          "position": [
+            43.999229,
+            5.057082
+          ],
+          "anchor": "#pernes-les-fontaines-fonteinen-en-charme",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_2723.JPG"
+        },
+        {
+          "title": "Carpentras",
+          "position": [
+            44.056652,
+            5.045149
+          ],
+          "anchor": "#carpentras-poort-naar-de-provence",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_3059.JPG"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_2341.JPG",
+        "/IMG_1969.JPG",
+        "/IMG_2006.JPG",
+        "/IMG_2054.JPG",
+        "/IMG_2022.JPG",
+        "/IMG_2506.JPG",
+        "/IMG_2392.JPG",
+        "/IMG_2375.JPG",
+        "/IMG_2456.JPG",
+        "/IMG_1882.JPG",
+        "/IMG_2133.JPG",
+        "/IMG_2126.JPG",
+        "/IMG_2170.JPG",
+        "/IMG_2569.JPG",
+        "/IMG_2723.JPG",
+        "/IMG_3053.JPG",
+        "/IMG_3059.JPG",
+        "/IMG_2638.JPG"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/france/vaucluse/forteresse-de-mornas?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "mornas-een-tijdloos-bolwerk",
+        "avignon-de-stad-van-de-pausen",
+        "orange-romeinse-pracht",
+        "pernes-les-fontaines-fonteinen-en-charme",
+        "carpentras-poort-naar-de-provence",
+        "luberon-betoverende-landschappen-en-pittoreske-dorpjes"
+      ]
+    },
+    "_posts/mallorca/2024-03-03-mallorca-west.md": {
+      "path": "spanje/balearen/mallorca/mallorca-west",
+      "category": "Spanje/Balearen/Mallorca",
+      "markers": [
+        {
+          "title": "Cap de Formentor",
+          "position": [
+            39.947222,
+            3.180833
+          ],
+          "anchor": "#cap-de-formentor",
+          "icon": "lighthouse",
+          "image": "https://img.vakantievibes.be/IMG_4285.HEIC.jpg"
+        },
+        {
+          "title": "Alcúdia",
+          "position": [
+            39.8525,
+            3.119167
+          ],
+          "anchor": "#alcúdia",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_4068.HEIC.jpg"
+        },
+        {
+          "title": "Port de Alcúdia",
+          "position": [
+            39.841819,
+            3.132911
+          ],
+          "anchor": "#port-de-alcúdia",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_4467.HEIC.jpg"
+        },
+        {
+          "title": "Parc natural de s'Albufera de Mallorca",
+          "position": [
+            39.783333,
+            3.1
+          ],
+          "anchor": "#parc-natural-de-salbufera-de-mallorca",
+          "icon": "pedestrian",
+          "image": "https://img.vakantievibes.be/IMG_4358.edit.jpg"
+        },
+        {
+          "title": "Pollença",
+          "position": [
+            39.877222,
+            3.016389
+          ],
+          "anchor": "#pollença",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_2754-Edit.jpg"
+        },
+        {
+          "title": "Sa Calobra",
+          "position": [
+            39.8508765,
+            2.7998048
+          ],
+          "anchor": "#sa-calobra",
+          "icon": "pedestrian",
+          "image": "https://img.vakantievibes.be/IMG_4154.edit.jpg"
+        },
+        {
+          "title": "Deià",
+          "position": [
+            39.7463831,
+            2.6482153
+          ],
+          "icon": "town",
+          "anchor": "#deià"
+        },
+        {
+          "title": "Sóller",
+          "position": [
+            39.7663166,
+            2.7151018
+          ],
+          "anchor": "#sóller",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_3181.edit.jpg"
+        },
+        {
+          "title": "Fornalutx",
+          "position": [
+            39.7825192,
+            2.7407376
+          ],
+          "anchor": "#fornalutx",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_4227.edit.jpg"
+        },
+        {
+          "title": "Biniaraix",
+          "position": [
+            39.771029,
+            2.734651
+          ],
+          "anchor": "#biniaraix",
+          "icon": "town"
+        },
+        {
+          "title": "Banyalbufar",
+          "position": [
+            39.687778,
+            2.516667
+          ],
+          "anchor": "#banyalbufar",
+          "icon": "town"
+        },
+        {
+          "title": "Estellencs",
+          "position": [
+            39.653333,
+            2.481389
+          ],
+          "anchor": "#estellencs",
+          "icon": "town"
+        },
+        {
+          "title": "Valldemossa",
+          "position": [
+            39.711678,
+            2.622581
+          ],
+          "anchor": "#valldemossa",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_2833.edit.jpg"
+        },
+        {
+          "title": "Palma de Mallorca",
+          "position": [
+            39.566667,
+            2.65
+          ],
+          "anchor": "#palma-de-mallorca",
+          "icon": "city",
+          "image": "https://img.vakantievibes.be/IMG_3026.edit.jpg"
+        },
+        {
+          "title": "Es Trenc",
+          "position": [
+            39.339167,
+            2.989167
+          ],
+          "anchor": "#es-trenc",
+          "icon": "beach"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_4285.HEIC.jpg",
+        "/IMG_4311.HEIC.jpg",
+        "/IMG_4292.HEIC.jpg",
+        "/IMG_4331.HEIC.jpg",
+        "/IMG_4068.HEIC.jpg",
+        "/IMG_4080.HEIC.jpg",
+        "/IMG_4089.HEIC.jpg",
+        "/IMG_4119.HEIC.jpg",
+        "/IMG_4467.HEIC.jpg",
+        "/IMG_4506.HEIC.jpg",
+        "/IMG_4492.HEIC.jpg",
+        "/IMG_4358.edit.jpg",
+        "/IMG_2754-Edit.jpg",
+        "/IMG_2730.HEIC.jpg",
+        "/IMG_2741-Edit.jpg",
+        "/IMG_2755.HEIC.jpg",
+        "/IMG_2799.HEIC.jpg",
+        "/IMG_4154.edit.jpg",
+        "/IMG_4171.HEIC.jpg",
+        "/IMG_4190.HEIC.jpg",
+        "/IMG_4202.HEIC.jpg",
+        "/IMG_3181.edit.jpg",
+        "/IMG_4233.edit.jpg",
+        "/IMG_4227.edit.jpg",
+        "/IMG_4221.HEIC.jpg",
+        "/IMG_4223.HEIC.jpg",
+        "/IMG_2833.edit.jpg",
+        "/IMG_2848.HEIC.jpg",
+        "/IMG_2878.HEIC.jpg",
+        "/IMG_2864.HEIC.jpg",
+        "/IMG_2862.HEIC.jpg",
+        "/IMG_3026.edit.jpg"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/spain/mallorca/s-empeltada-cala-deya-mirador-de-son-bujosa?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/mallorca/soller-fortnalux-biniaraix?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/mallorca/barranc-de-biniaraix-gr-221-cami-vell?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "noordwest-mallorca---waar-bergen-de-zee-ontmoeten",
+        "cap-de-formentor",
+        "alcúdia",
+        "port-de-alcúdia",
+        "parc-natural-de-salbufera-de-mallorca",
+        "pollença",
+        "west-mallorca---serra-de-tramuntana",
+        "sa-calobra",
+        "deià",
+        "sóller",
+        "fornalutx",
+        "biniaraix",
+        "banyalbufar",
+        "estellencs",
+        "valldemossa",
+        "zuid-mallorca---zon-zee-en-ontspanning",
+        "palma-de-mallorca",
+        "es-trenc"
+      ]
+    },
+    "_posts/mallorca/2024-03-04-mallorca-oost.md": {
+      "path": "spanje/balearen/mallorca/mallorca-oost",
+      "category": "Spanje/Balearen/Mallorca",
+      "markers": [
+        {
+          "title": "Artà",
+          "position": [
+            39.6954859,
+            3.3524712
+          ],
+          "anchor": "#artà",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_8205.HEIC.jpg"
+        },
+        {
+          "title": "Cuevas d'Artà",
+          "position": [
+            39.6561,
+            3.4508
+          ],
+          "anchor": "#cuevas-dartà",
+          "icon": "monument"
+        },
+        {
+          "title": "Capdepera",
+          "position": [
+            39.7042258,
+            3.4326377
+          ],
+          "anchor": "#capdepera",
+          "icon": "town"
+        },
+        {
+          "title": "Son Servera",
+          "position": [
+            39.620833,
+            3.36
+          ],
+          "anchor": "#son-servera",
+          "icon": "town"
+        },
+        {
+          "title": "Sa Punta de n'Amer",
+          "position": [
+            39.58,
+            3.396111
+          ],
+          "anchor": "#sa-punta-de-namer",
+          "icon": "castle"
+        },
+        {
+          "title": "Porto Cristo",
+          "position": [
+            39.5413434,
+            3.3352406
+          ],
+          "anchor": "#porto-cristo",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_8261.HEIC.jpg"
+        },
+        {
+          "title": "Cala Romantica",
+          "position": [
+            39.5166296,
+            3.3097726
+          ],
+          "anchor": "#cala-romantica-sestany-den-mas",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_8028.HEIC.jpg"
+        },
+        {
+          "title": "Cova des Pont",
+          "position": [
+            39.500184,
+            3.299906
+          ],
+          "anchor": "#cova-des-pont--pont-natural-des-caló-blanc",
+          "icon": "monument",
+          "image": "https://img.vakantievibes.be/IMG_8374.HEIC.jpg"
+        },
+        {
+          "title": "Cala Blanc",
+          "position": [
+            39.5004952,
+            3.2989162
+          ],
+          "anchor": "#cala-blanc",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_8381.HEIC.jpg"
+        },
+        {
+          "title": "Cala Varques",
+          "position": [
+            39.5001511,
+            3.2957136
+          ],
+          "anchor": "#cala-varques",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_8383.HEIC.jpg"
+        },
+        {
+          "title": "Cala Mondragó",
+          "position": [
+            39.352167,
+            3.1882154
+          ],
+          "anchor": "#cala-mondragó--caló-de-sa-font-de-nalis",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_8110.HEIC.jpg"
+        },
+        {
+          "title": "S'Amarador",
+          "position": [
+            39.3497837,
+            3.1853886
+          ],
+          "anchor": "#samarador",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_8140.HEIC.jpg"
+        },
+        {
+          "title": "Caló des Borgit",
+          "position": [
+            39.352578,
+            3.1928739
+          ],
+          "anchor": "#caló-des-borgit",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_8171.HEIC.jpg"
+        },
+        {
+          "title": "Es Pontàs",
+          "position": [
+            39.3256425,
+            3.1443818
+          ],
+          "anchor": "#es-pontàs",
+          "icon": "monument",
+          "image": "https://img.vakantievibes.be/IMG_8097.HEIC.jpg"
+        },
+        {
+          "title": "Caló des Moro",
+          "position": [
+            39.3137309,
+            3.1215462
+          ],
+          "anchor": "#caló-des-moro",
+          "icon": "beach"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_8205.HEIC.jpg",
+        "/IMG_8224.HEIC.jpg",
+        "/IMG_8227.HEIC.jpg",
+        "/IMG_8261.HEIC.jpg",
+        "/IMG_8264.HEIC.jpg",
+        "/IMG_8025.HEIC.jpg",
+        "/IMG_8001.HEIC.jpg",
+        "/IMG_8535.HEIC.jpg",
+        "/IMG_8013.HEIC.jpg",
+        "/IMG_8028.HEIC.jpg",
+        "/IMG_8374.HEIC.jpg",
+        "/IMG_8379.HEIC.jpg",
+        "/IMG_8381.HEIC.jpg",
+        "/IMG_8383.HEIC.jpg",
+        "/IMG_8110.HEIC.jpg",
+        "/IMG_8109.HEIC.jpg",
+        "/IMG_8140.HEIC.jpg",
+        "/IMG_8135.HEIC.jpg",
+        "/IMG_8171.HEIC.jpg",
+        "/IMG_8097.HEIC.jpg"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/spain/mallorca/sa-coma-punta-de-n-amer?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/mallorca/ruta-11-s-estany-d-en-mas?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "artà",
+        "cuevas-dartà",
+        "capdepera",
+        "son-servera",
+        "sa-punta-de-namer",
+        "porto-cristo",
+        "cala-romantica-sestany-den-mas",
+        "cova-des-pont--pont-natural-des-caló-blanc",
+        "cala-blanc",
+        "cala-varques",
+        "parc-natural-de-mondragó",
+        "wandelen-in-mondragó",
+        "stranden-in-mondragó",
+        "cala-mondragó--caló-de-sa-font-de-nalis",
+        "samarador",
+        "caló-des-borgit",
+        "parkings-in-parc-natural-de-mondragó",
+        "es-pontàs",
+        "caló-des-moro"
+      ]
+    },
+    "_posts/mallorca/2024-07-21-verblijftips.md": {
+      "path": "spanje/balearen/mallorca/verblijftips",
+      "category": "Spanje/Balearen/Mallorca",
+      "markers": [
+        {
+          "title": "VIVA Golf",
+          "position": [
+            39.8408365,
+            3.1272619
+          ],
+          "anchor": "#viva-golf-adults-only",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_3071.edit.jpg"
+        },
+        {
+          "title": "Alua Boccaccio",
+          "position": [
+            39.8313807,
+            3.116114
+          ],
+          "anchor": "#alua-boccaccio",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_4148.HEIC.jpg"
+        },
+        {
+          "title": "VIVA Eden Lago",
+          "position": [
+            39.8177083,
+            3.1123425
+          ],
+          "anchor": "#viva-eden-lago",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_3036.HEIC.jpg"
+        },
+        {
+          "title": "VIVA Sunrise",
+          "position": [
+            39.8335371,
+            3.1128158
+          ],
+          "anchor": "#viva-sunrise",
+          "icon": "lodging"
+        },
+        {
+          "title": "Blau Punta Reina",
+          "position": [
+            39.5179708,
+            3.3143212
+          ],
+          "anchor": "#blau-punta-reina",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_8423.HEIC.jpg"
+        },
+        {
+          "title": "Melia Cala d'Or",
+          "position": [
+            39.3773067,
+            3.2322472
+          ],
+          "anchor": "#melia-cala-dor",
+          "icon": "lodging"
+        },
+        {
+          "title": "Fergus Style Soller Beach",
+          "position": [
+            39.7966839,
+            2.6964657
+          ],
+          "anchor": "#fergus-style-soller-beach",
+          "icon": "lodging"
+        },
+        {
+          "title": "Zafiro Palmanova",
+          "position": [
+            39.5184602,
+            2.5312762
+          ],
+          "anchor": "#zafiro-palmanova",
+          "icon": "lodging"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_3071.edit.jpg",
+        "/IMG_4148.HEIC.jpg",
+        "/IMG_4279.HEIC.jpg",
+        "/IMG_4393.edit.jpg",
+        "/IMG_4450.HEIC.jpg",
+        "/IMG_3036.HEIC.jpg",
+        "/IMG_3249.HEIC.jpg",
+        "/IMG_2704.HEIC.jpg",
+        "/IMG_3273.HEIC.jpg",
+        "/IMG_3304.HEIC.jpg",
+        "/IMG_8492.HEIC.jpg",
+        "/IMG_7941.HEIC.jpg",
+        "/IMG_7914.HEIC.jpg",
+        "/IMG_8567.HEIC.jpg",
+        "/IMG_8423.HEIC.jpg",
+        "/IMG_8193.HEIC.jpg",
+        "/IMG_7918.HEIC.jpg"
+      ],
+      "embeds": [],
+      "headings": [
+        "onze-verblijftips-voor-een-vakantie-op-mallorca",
+        "praktisch",
+        "alcúdia",
+        "viva-golf-adults-only",
+        "alua-boccaccio",
+        "familiehotels-in-alcúdia",
+        "viva-eden-lago",
+        "viva-sunrise",
+        "oostkust-van-mallorca",
+        "cala-romantica",
+        "blau-punta-reina",
+        "cala-dor",
+        "melia-cala-dor",
+        "westkust-van-mallorca",
+        "sóller",
+        "fergus-style-soller-beach",
+        "palma-nova",
+        "zafiro-palmanova",
+        "autoverhuur"
+      ]
+    },
+    "_posts/nederland/2023-11-04-dordrecht.md": {
+      "path": "nederland/dordrecht",
+      "category": "Nederland",
+      "markers": [
+        {
+          "title": "Dordrecht",
+          "position": [
+            51.813849,
+            4.66412
+          ],
+          "icon": "city",
+          "image": "https://img.vakantievibes.be/IMG_20190502_184537.JPG"
+        },
+        {
+          "title": "Nationaal Park De Biesbosch",
+          "position": [
+            51.807941,
+            4.763303
+          ],
+          "anchor": "#nationaal-park-de-biesbosch",
+          "icon": "tree",
+          "image": "https://img.vakantievibes.be/IMG_20190501_140654.JPG"
+        },
+        {
+          "title": "Kinderdijk",
+          "position": [
+            51.887699,
+            4.63785
+          ],
+          "anchor": "#kinderdijk",
+          "icon": "windmill",
+          "image": "https://img.vakantievibes.be/IMG_20190502_172451.JPG"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_20190501_193240.JPG",
+        "/IMG_20190502_184537.JPG",
+        "/IMG_20190502_184605.JPG",
+        "/IMG_20190501_140654.JPG",
+        "/IMG_20190502_172451.JPG",
+        "/IMG_20190502_172831.JPG"
+      ],
+      "embeds": [],
+      "headings": [
+        "verborgen-schatten-van-nederland-ontdek-dordrecht",
+        "de-binnenstad",
+        "nationaal-park-de-biesbosch",
+        "kinderdijk"
+      ]
+    },
+    "_posts/nederland/2025-09-24-beekse-bergen.md": {
+      "path": "nederland/beekse-bergen",
+      "category": "Nederland",
+      "markers": [
+        {
+          "title": "Beekse Bergen",
+          "position": [
+            51.52349,
+            5.116984
+          ],
+          "icon": "zoo",
+          "image": "https://img.vakantievibes.be/IMG_9885.HEIC.jpg"
+        },
+        {
+          "title": "Eindhoven Zoo",
+          "position": [
+            51.45322,
+            5.581952
+          ],
+          "anchor": "#bonus-eindhoven-zoo",
+          "icon": "zoo",
+          "image": "https://img.vakantievibes.be/IMG_0111.HEIC.jpg"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_9885.HEIC.jpg",
+        "/IMG_9959.HEIC.jpg",
+        "/IMG_1312.HEIC.jpg",
+        "/IMG_1124.HEIC.jpg",
+        "/IMG_0041.HEIC.jpg",
+        "/IMG_9927.HEIC.jpg",
+        "/IMG_9832.HEIC.jpg",
+        "/IMG_9871.HEIC.jpg",
+        "/IMG_0010.HEIC.jpg",
+        "/IMG_0094.HEIC.jpg",
+        "/IMG_9790.HEIC.jpg",
+        "/IMG_0106.HEIC.jpg",
+        "/IMG_0111.HEIC.jpg",
+        "/IMG_0130.HEIC.jpg",
+        "/IMG_0101.HEIC.jpg",
+        "/IMG_0102.HEIC.jpg"
+      ],
+      "embeds": [],
+      "headings": [
+        "verblijven-in-beekse-bergen-lake-resort",
+        "lake-resort-vs-safari-resort--safari-hotel",
+        "veranderingen--nieuwe-faciliteiten",
+        "activiteiten-voor-kinderen--gezinnen",
+        "minpunten-uit-onze-ervaring",
+        "handige-meeneemlijst",
+        "bonus-eindhoven-zoo",
+        "praktisch",
+        "ligging--reistijd",
+        "toegang--tickets"
+      ]
+    },
+    "_posts/tenerife/2024-01-27-tenerife-zuid.md": {
+      "path": "spanje/canarische eilanden/tenerife/tenerife-zuid",
+      "category": "Spanje/Canarische Eilanden/Tenerife",
+      "markers": [
+        {
+          "title": "La Caleta",
+          "position": [
+            28.100246,
+            -16.755426
+          ],
+          "anchor": "#la-caleta",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_5589.HEIC.jpg"
+        },
+        {
+          "title": "Playa de la Enramada",
+          "position": [
+            28.0980917,
+            -16.7522277
+          ],
+          "icon": "beach"
+        },
+        {
+          "title": "Playa El Beril",
+          "position": [
+            28.0932353,
+            -16.7481657
+          ],
+          "icon": "beach"
+        },
+        {
+          "title": "Costa Adeje",
+          "position": [
+            28.080399,
+            -16.733644
+          ],
+          "anchor": "#costa-adeje",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_0571.HEIC.jpg"
+        },
+        {
+          "title": "El Duque",
+          "position": [
+            28.0909827,
+            -16.7393117
+          ],
+          "anchor": "#el-duque",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_0979.JPG"
+        },
+        {
+          "title": "Playa del Duque",
+          "position": [
+            28.0914512,
+            -16.744122
+          ],
+          "icon": "beach"
+        },
+        {
+          "title": "Playa de Fañabe",
+          "position": [
+            28.0851698,
+            -16.7370016
+          ],
+          "anchor": "#costa-adeje",
+          "icon": "beach"
+        },
+        {
+          "title": "Playa de la Pinta",
+          "position": [
+            28.0799611,
+            -16.7354348
+          ],
+          "anchor": "#costa-adeje",
+          "icon": "beach"
+        },
+        {
+          "title": "Playa de El Bobo",
+          "position": [
+            28.0717523,
+            -16.7329812
+          ],
+          "anchor": "#costa-adeje",
+          "icon": "beach"
+        },
+        {
+          "title": "Playas de Troya",
+          "position": [
+            28.0678015,
+            -16.7329727
+          ],
+          "icon": "beach"
+        },
+        {
+          "title": "Siam Park",
+          "position": [
+            28.0718275,
+            -16.7266637
+          ],
+          "anchor": "#siam-park",
+          "icon": "amusement_park"
+        },
+        {
+          "title": "Aqualand",
+          "position": [
+            28.0802824,
+            -16.7282189
+          ],
+          "anchor": "#aqualand",
+          "icon": "swimming"
+        },
+        {
+          "title": "Barranco del Infierno",
+          "position": [
+            28.126292,
+            -16.72375
+          ],
+          "anchor": "#barranco-del-infierno",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Playa de las Américas",
+          "position": [
+            28.055078,
+            -16.731666
+          ],
+          "anchor": "#playa-de-las-américas",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_0678%20-%20Edit.jpg"
+        },
+        {
+          "title": "Playa del Camisón",
+          "position": [
+            28.053075,
+            -16.7314229
+          ],
+          "anchor": "#playa-de-las-américas",
+          "icon": "beach"
+        },
+        {
+          "title": "Playa de Las Vistas",
+          "position": [
+            28.0525677,
+            -16.7244411
+          ],
+          "anchor": "#playa-de-las-américas",
+          "icon": "beach"
+        },
+        {
+          "title": "Montaña Chayofita",
+          "position": [
+            28.0552219,
+            -16.7206733
+          ],
+          "anchor": "#los-cristianos",
+          "icon": "mountain"
+        },
+        {
+          "title": "Los Cristianos",
+          "position": [
+            28.05094,
+            -16.718598
+          ],
+          "anchor": "#los-cristianos",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_1065.JPG"
+        },
+        {
+          "title": "Costa del Silencio",
+          "position": [
+            28.005773,
+            -16.645662
+          ],
+          "anchor": "#costa-del-silencio",
+          "icon": "town"
+        },
+        {
+          "title": "Montaña Amarilla",
+          "position": [
+            28.0110586,
+            -16.6361233
+          ],
+          "anchor": "#costa-del-silencio",
+          "icon": "mountain"
+        },
+        {
+          "title": "Los Abrigos",
+          "position": [
+            28.02894,
+            -16.593397
+          ],
+          "anchor": "#los-abrigos",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_6177.HEIC.jpg"
+        },
+        {
+          "title": "El Médano",
+          "position": [
+            28.0447485,
+            -16.5386796
+          ],
+          "anchor": "#el-médano",
+          "icon": "village",
+          "image": "https://img.vakantievibes.be/IMG_1323.JPG"
+        },
+        {
+          "title": "Playa del Médano",
+          "position": [
+            28.0401609,
+            -16.5427988
+          ],
+          "anchor": "#el-médano",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_1240.JPG"
+        },
+        {
+          "title": "La Montaña Roja",
+          "position": [
+            28.027116,
+            -16.548951
+          ],
+          "anchor": "#la-montaña-roja",
+          "icon": "mountain",
+          "image": "https://img.vakantievibes.be/IMG_1240.JPG"
+        },
+        {
+          "title": "Playa Paraíso",
+          "position": [
+            28.119959,
+            -16.7785
+          ],
+          "anchor": "#playa-paraíso",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_6132.HEIC.jpg"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_5636.HEIC.jpg",
+        "/IMG_5589.HEIC.jpg",
+        "/IMG_0571.HEIC.jpg",
+        "/IMG_0574.HEIC.jpg",
+        "/IMG_6667.HEIC.jpg",
+        "/IMG_20191219_122451.JPG",
+        "/IMG_0979.JPG",
+        "/IMG_0678%20-%20Edit.jpg",
+        "/IMG_1106.JPG",
+        "/IMG_0655%20-%20Edit.jpg",
+        "/IMG_1065.JPG",
+        "/IMG_6158.HEIC.jpg",
+        "/IMG_6165.HEIC.jpg",
+        "/IMG_6177.HEIC.jpg",
+        "/IMG_1240.JPG",
+        "/IMG_20191216_132618%20-%20Edit.jpg",
+        "/IMG_1323.JPG",
+        "/IMG_6132.HEIC.jpg",
+        "/IMG_6134.HEIC.jpg",
+        "/IMG_6145.HEIC.jpg"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/spain/tenerife/barranco-del-infierno?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/lanzarote/montana-amarilla-los-abrigos?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/playa-leocadio-machado-montana-roja-montana-bocinegro?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "ontdek-het-zuiden-van-tenerife-zonovergoten-avontuur",
+        "la-caleta",
+        "costa-adeje",
+        "el-duque",
+        "siam-park",
+        "aqualand",
+        "barranco-del-infierno",
+        "playa-de-las-américas",
+        "los-cristianos",
+        "costa-del-silencio",
+        "los-abrigos",
+        "el-médano",
+        "la-montaña-roja",
+        "playa-paraíso"
+      ]
+    },
+    "_posts/tenerife/2024-01-28-tenerife-teide.md": {
+      "path": "spanje/canarische eilanden/tenerife/tenerife-teide",
+      "category": "Spanje/Canarische Eilanden/Tenerife",
+      "markers": [
+        {
+          "title": "El Teide",
+          "position": [
+            28.272251,
+            -16.642515
+          ],
+          "anchor": "#el-teide",
+          "icon": "volcano",
+          "image": "https://img.vakantievibes.be/IMG_6338.HEIC.jpg"
+        },
+        {
+          "title": "Pico Viejo",
+          "position": [
+            28.2625735,
+            -16.6683713
+          ],
+          "icon": "volcano"
+        },
+        {
+          "title": "Kabelbaan start",
+          "position": [
+            28.2545051,
+            -16.6259782
+          ],
+          "anchor": "#el-teide",
+          "icon": "building"
+        },
+        {
+          "title": "Kabelbaan stop - La Rambleta",
+          "position": [
+            28.2700181,
+            -16.6390273
+          ],
+          "anchor": "#la-rambleta",
+          "icon": "building"
+        },
+        {
+          "title": "Mirador La Fortaleza",
+          "position": [
+            28.2742101,
+            -16.6393332
+          ],
+          "anchor": "#la-rambleta",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Mirador de Pico Viejo",
+          "position": [
+            28.269874,
+            -16.6451222
+          ],
+          "anchor": "#la-rambleta",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Roques de García",
+          "position": [
+            28.22429,
+            -16.631286
+          ],
+          "anchor": "#roques-de-garcía",
+          "icon": "monument",
+          "image": "https://img.vakantievibes.be/IMG_6388.HEIC.jpg"
+        },
+        {
+          "title": "Parador de Las Cañadas del Teide",
+          "position": [
+            28.224378,
+            -16.627262
+          ],
+          "icon": "lodging",
+          "anchor": "#parador-de-las-cañadas-del-teide"
+        },
+        {
+          "title": "Alto de Guajara",
+          "position": [
+            28.216976,
+            -16.611878
+          ],
+          "anchor": "#alto-de-guajara",
+          "icon": "mountain"
+        },
+        {
+          "title": "Sámara",
+          "position": [
+            28.26667,
+            -16.726003
+          ],
+          "anchor": "#sámara",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Montaña Chinyero",
+          "position": [
+            28.294618,
+            -16.756405
+          ],
+          "anchor": "#montaña-chinyero",
+          "icon": "volcano"
+        },
+        {
+          "title": "Bezoekerscentrum El Portillo",
+          "position": [
+            28.3045583,
+            -16.5667495
+          ],
+          "icon": "building"
+        },
+        {
+          "title": "Arenas Negras",
+          "position": [
+            28.3038192,
+            -16.5664744
+          ],
+          "anchor": "#arenas-negras",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Mirador de Chipeque",
+          "position": [
+            28.3739969,
+            -16.463871
+          ],
+          "anchor": "#mirador-de-chipeque",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Observatorium Teide",
+          "position": [
+            28.2987144,
+            -16.5107113
+          ],
+          "anchor": "#observatorium-teide",
+          "icon": "building"
+        },
+        {
+          "title": "Mirador de el Alto de Guamaso",
+          "position": [
+            28.3062444,
+            -16.5585218
+          ],
+          "anchor": "#mirador-de-el-alto-de-guamaso",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Minas de San José",
+          "position": [
+            28.2656041,
+            -16.5890131
+          ],
+          "anchor": "#minas-de-san-josé",
+          "icon": "viewpoint"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_6338.HEIC.jpg",
+        "/IMG_6388.HEIC.jpg",
+        "/IMG_6412.HEIC.jpg",
+        "/IMG_6465.HEIC.jpg",
+        "/Caldera_de_las_Ca%C3%B1adas%2C_Parque_Nacional_del_Teide%2C_Santa_Cruz_de_Tenerife%2C_Espa%C3%B1a%2C_2012-12-16%2C_DD_05_edit.jpg"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/spain/tenerife/roques-de-garcia--4?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/monte-guajara?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/samara--2?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/pr-tf-43-montana-chinyero?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/arenas-negras?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/alto-de-guamaso--3?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "bezoek-parque-nacional-del-teide",
+        "is-de-teide-een-actieve-vulkaan",
+        "met-de-auto",
+        "el-teide",
+        "kabelbaan",
+        "la-rambleta",
+        "wandelroutes",
+        "roques-de-garcía",
+        "minas-de-san-josé",
+        "la-caldera-de-las-cañadas",
+        "alto-de-guajara",
+        "sámara",
+        "montaña-chinyero",
+        "arenas-negras",
+        "uitzichtpunten",
+        "mirador-de-chipeque",
+        "observatorium-teide",
+        "mirador-de-el-alto-de-guamaso",
+        "praktisch"
+      ]
+    },
+    "_posts/tenerife/2024-01-29-tenerife-noord.md": {
+      "path": "spanje/canarische eilanden/tenerife/tenerife-noord",
+      "category": "Spanje/Canarische Eilanden/Tenerife",
+      "markers": [
+        {
+          "title": "Garachico",
+          "position": [
+            28.3732193,
+            -16.7641932
+          ],
+          "anchor": "#garachico",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_6208.HEIC.jpg"
+        },
+        {
+          "title": "Castillo de San Miguel",
+          "position": [
+            28.3731838,
+            -16.7661784
+          ],
+          "anchor": "#garachico",
+          "icon": "castle",
+          "image": "https://img.vakantievibes.be/IMG_6201.HEIC.jpg"
+        },
+        {
+          "title": "Mirador de Atalaya",
+          "position": [
+            28.3670406,
+            -16.7677929
+          ],
+          "anchor": "#garachico",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Icod de los Vinos",
+          "position": [
+            28.367083,
+            -16.722138
+          ],
+          "anchor": "#icod-de-los-vinos",
+          "icon": "town"
+        },
+        {
+          "title": "Rambla de Castro",
+          "position": [
+            28.40298,
+            -16.575698
+          ],
+          "anchor": "#rambla-de-castro",
+          "icon": "pedestrian",
+          "image": "https://img.vakantievibes.be/IMG_1653.JPG"
+        },
+        {
+          "title": "Mirador de El Lance",
+          "position": [
+            28.384877,
+            -16.603497
+          ],
+          "anchor": "#mirador-de-el-lance",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Area Recreativa de Chanajiga",
+          "position": [
+            28.343946,
+            -16.584593
+          ],
+          "anchor": "#area-recreativa-de-chanajiga",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Puerto de la Cruz",
+          "position": [
+            28.417226,
+            -16.547801
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "village"
+        },
+        {
+          "title": "Playa del Muelle",
+          "position": [
+            28.4176125,
+            -16.5506014
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "beach"
+        },
+        {
+          "title": "Playa de Martiánez",
+          "position": [
+            28.4175392,
+            -16.5414173
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "beach"
+        },
+        {
+          "title": "Playa El Bollullo",
+          "position": [
+            28.4176306,
+            -16.5202928
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "beach"
+        },
+        {
+          "title": "Playa Jardín",
+          "position": [
+            28.4133723,
+            -16.5591057
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "beach"
+        },
+        {
+          "title": "El Castillo San Felipe",
+          "position": [
+            28.4143464,
+            -16.5586006
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "castle"
+        },
+        {
+          "title": "Iglesia de San Francisco",
+          "position": [
+            28.4168416,
+            -16.5500758
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "landmark"
+        },
+        {
+          "title": "Ermita de San Telmo",
+          "position": [
+            28.4175429,
+            -16.5457134
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "landmark"
+        },
+        {
+          "title": "Mirador La Paz",
+          "position": [
+            28.4155332,
+            -16.5401235
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "De kleurrijke trap van Agatha Christie",
+          "position": [
+            28.414249,
+            -16.5424279
+          ],
+          "anchor": "#puerto-de-la-cruz",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Lago Martiánez",
+          "position": [
+            28.418755,
+            -16.544039
+          ],
+          "anchor": "#lago-martiánez",
+          "icon": "swimming"
+        },
+        {
+          "title": "Loro Parque",
+          "position": [
+            28.409192,
+            -16.566356
+          ],
+          "anchor": "#loro-parque",
+          "icon": "zoo"
+        },
+        {
+          "title": "La Orotava",
+          "position": [
+            28.389326,
+            -16.524902
+          ],
+          "anchor": "#la-orotava",
+          "icon": "town"
+        },
+        {
+          "title": "Iglesia de La Concepción",
+          "position": [
+            28.3899577,
+            -16.525812
+          ],
+          "anchor": "#la-orotava",
+          "icon": "landmark",
+          "image": "https://img.vakantievibes.be/IMG_1839.JPG"
+        },
+        {
+          "title": "Casa de los Balcones",
+          "position": [
+            28.388329,
+            -16.5259976
+          ],
+          "anchor": "#la-orotava",
+          "icon": "museum"
+        },
+        {
+          "title": "Plaza de la Constitución",
+          "position": [
+            28.3909789,
+            -16.5231843
+          ],
+          "anchor": "#la-orotava",
+          "icon": "landmark",
+          "image": "https://img.vakantievibes.be/IMG_1695.JPG"
+        },
+        {
+          "title": "Jardines del Marquesado de la Quinta Roja",
+          "position": [
+            28.3894313,
+            -16.5231362
+          ],
+          "anchor": "#la-orotava",
+          "icon": "tree",
+          "image": "https://img.vakantievibes.be/IMG_1743.JPG"
+        },
+        {
+          "title": "Ayuntamiento de La Orotava",
+          "position": [
+            28.389203,
+            -16.5249682
+          ],
+          "anchor": "#la-orotava",
+          "icon": "town-hall"
+        },
+        {
+          "title": "Hijuela del Botánico",
+          "position": [
+            28.3890394,
+            -16.5242927
+          ],
+          "anchor": "#la-orotava",
+          "icon": "tree"
+        },
+        {
+          "title": "Latijns-Amerikaans ambachtsmuseum",
+          "position": [
+            28.3924888,
+            -16.5249181
+          ],
+          "anchor": "#la-orotava",
+          "icon": "museum"
+        },
+        {
+          "title": "Mirador de Humboldt",
+          "position": [
+            28.4077912,
+            -16.5071779
+          ],
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Costa de El Sauzal",
+          "position": [
+            28.4724324,
+            -16.4453677
+          ],
+          "anchor": "#costa-de-el-sauzal",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Sendero Agua García",
+          "position": [
+            28.4608714,
+            -16.4041181
+          ],
+          "anchor": "#sendero-agua-garcía",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Mirador Los 500 escalones",
+          "position": [
+            28.4901195,
+            -16.4271049
+          ],
+          "icon": "viewpoint"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_6201.HEIC.jpg",
+        "/IMG_6216.HEIC.jpg",
+        "/IMG_6208.HEIC.jpg",
+        "/IMG_20191218_150606%20-%20Edit.jpg",
+        "/IMG_1682.JPG",
+        "/IMG_1617.JPG",
+        "/IMG_1594.JPG",
+        "/IMG_1603.JPG",
+        "/IMG_1653.JPG",
+        "/IMG_1689.JPG",
+        "/IMG_1695.JPG",
+        "/IMG_1704.JPG",
+        "/IMG_1743.JPG",
+        "/IMG_1839.JPG",
+        "/IMG_1820.JPG"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/spain/tenerife/garachico-san-juan-del-reparo?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/sendero-rambla-de-castro",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/playa-martianez-playa-bolullo?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/el-sauzal-el-puertito-rojas?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/pr-tf-25-4-circular-lomo-de-la-jara?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "betoverend-tenerife-ontdek-de-magie-van-het-noorden",
+        "garachico",
+        "icod-de-los-vinos",
+        "de-orotavavallei",
+        "los-realejos",
+        "rambla-de-castro",
+        "mirador-de-el-lance",
+        "area-recreativa-de-chanajiga",
+        "puerto-de-la-cruz",
+        "lago-martiánez",
+        "loro-parque",
+        "la-orotava",
+        "costa-de-el-sauzal",
+        "sendero-agua-garcía"
+      ]
+    },
+    "_posts/tenerife/2024-01-30-tenerife-noordwest.md": {
+      "path": "spanje/canarische eilanden/tenerife/tenerife-noordwest",
+      "category": "Spanje/Canarische Eilanden/Tenerife",
+      "markers": [
+        {
+          "title": "Punta de Teno",
+          "position": [
+            28.3416249,
+            -16.9209344
+          ],
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Sandero de Las Salinas",
+          "position": [
+            28.373716,
+            -16.8698803
+          ],
+          "anchor": "#sandero-de-las-salinas",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Teno Alto",
+          "position": [
+            28.3434125,
+            -16.8768841
+          ],
+          "anchor": "#teno-alto",
+          "icon": "pedestrian"
+        },
+        {
+          "title": "Erjos",
+          "position": [
+            28.318918,
+            -16.796801
+          ],
+          "anchor": "#erjos",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_1508.JPG"
+        },
+        {
+          "title": "Masca",
+          "position": [
+            28.305304,
+            -16.839962
+          ],
+          "anchor": "#masca",
+          "icon": "town",
+          "image": "https://img.vakantievibes.be/IMG_6289.HEIC.jpg"
+        },
+        {
+          "title": "Mirador Altos de Baracán",
+          "position": [
+            28.327895,
+            -16.856286
+          ],
+          "anchor": "#mirador-altos-de-baracán",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "De Masca kloof",
+          "position": [
+            28.301724,
+            -16.840067
+          ],
+          "anchor": "#de-masca-kloof",
+          "icon": "climbing"
+        },
+        {
+          "title": "Mirador Archipenque - Los Gigantes",
+          "position": [
+            28.240386,
+            -16.83704
+          ],
+          "anchor": "#los-gigantes",
+          "icon": "viewpoint"
+        },
+        {
+          "title": "Playa de Los Guíos - Los Gigantes",
+          "position": [
+            28.2474829,
+            -16.8405122
+          ],
+          "anchor": "#los-gigantes",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_1351.JPG"
+        },
+        {
+          "title": "Playa de la Arena",
+          "position": [
+            28.229713,
+            -16.840848
+          ],
+          "anchor": "#playa-de-la-arena",
+          "icon": "beach",
+          "image": "https://img.vakantievibes.be/IMG_1421.JPG"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_6257.HEIC.jpg",
+        "/IMG_6289.HEIC.jpg",
+        "/IMG_6301.HEIC.jpg",
+        "/IMG_1345.JPG",
+        "/IMG_1351.JPG",
+        "/IMG_1421.JPG",
+        "/IMG_1508.JPG"
+      ],
+      "embeds": [
+        "https://www.alltrails.com/widget/trail/spain/tenerife/camino-del-barranco-de-masca?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/callejon-de-teno-cumbre-de-baracan?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/teno-alto-puerto-malo-hoya-los-palos?u=m&sh=3zevwt",
+        "https://www.alltrails.com/widget/trail/spain/tenerife/erjos-pista-monte-del-agua-fuente-de-los-loros?u=m&sh=3zevwt"
+      ],
+      "headings": [
+        "ontdek-het-noordwesten-van-tenerife-adembenemende-uitzichten",
+        "masca",
+        "de-masca-kloof",
+        "mirador-altos-de-baracán",
+        "los-gigantes",
+        "playa-de-la-arena",
+        "buenavista-del-norte",
+        "sandero-de-las-salinas",
+        "teno-alto",
+        "erjos"
+      ]
+    },
+    "_posts/tenerife/2026-01-01-verblijftips.md": {
+      "path": "spanje/canarische eilanden/tenerife/verblijftips",
+      "category": "Spanje/Canarische Eilanden/Tenerife",
+      "markers": [
+        {
+          "title": "H10 Costa Adeje Palace",
+          "position": [
+            28.0971615,
+            -16.7494497
+          ],
+          "anchor": "#h10-costa-adeje-palace",
+          "icon": "lodging"
+        },
+        {
+          "title": "Lagos de Fañabé Beach Resort",
+          "position": [
+            28.0867155,
+            -16.7359918
+          ],
+          "anchor": "#lagos-de-fañabé-beach-resort",
+          "icon": "lodging"
+        },
+        {
+          "title": "GF Isabel",
+          "position": [
+            28.0913712,
+            -16.7342724
+          ],
+          "anchor": "#gf-isabel",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_5561.HEIC.jpg"
+        },
+        {
+          "title": "Tagoro Family & Fun",
+          "position": [
+            28.0877481,
+            -16.7266533
+          ],
+          "anchor": "#tagoro-family--fun",
+          "icon": "lodging"
+        },
+        {
+          "title": "Guayarmina Princess",
+          "position": [
+            28.0850521,
+            -16.7346775
+          ],
+          "anchor": "#guayarmina-princess",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_20191219_150600.JPG"
+        },
+        {
+          "title": "Tivoli La Caleta",
+          "position": [
+            28.0960279,
+            -16.7482295
+          ],
+          "anchor": "#tivoli-la-caleta",
+          "icon": "lodging"
+        },
+        {
+          "title": "GF Victoria",
+          "position": [
+            28.0917612,
+            -16.7389422
+          ],
+          "anchor": "#gf-victoria",
+          "icon": "lodging"
+        },
+        {
+          "title": "H10 Conquistador",
+          "position": [
+            28.0576023,
+            -16.7349138
+          ],
+          "anchor": "#h10-conquistador",
+          "icon": "lodging",
+          "image": "https://img.vakantievibes.be/IMG_0611.HEIC.jpg"
+        },
+        {
+          "title": "Los Cardones Boutique Village",
+          "position": [
+            28.0599255,
+            -16.7327559
+          ],
+          "anchor": "#los-cardones-boutique-village",
+          "icon": "lodging"
+        },
+        {
+          "title": "Atlantic El Tope",
+          "position": [
+            28.4146057,
+            -16.5438403
+          ],
+          "anchor": "#atlantic-el-tope",
+          "icon": "lodging"
+        },
+        {
+          "title": "Riu Garoe",
+          "position": [
+            28.4127828,
+            -16.5318941
+          ],
+          "anchor": "#riu-garoe",
+          "icon": "lodging"
+        },
+        {
+          "title": "Bahia Principe Fantasia",
+          "position": [
+            28.0268538,
+            -16.6064147
+          ],
+          "anchor": "#bahia-principe-fantasia",
+          "icon": "lodging"
+        },
+        {
+          "title": "Landmar Costa Los Gigantes Family Resort",
+          "position": [
+            28.2341818,
+            -16.8370302
+          ],
+          "anchor": "#landmar-costa-los-gigantes-family-resort",
+          "icon": "lodging"
+        },
+        {
+          "title": "Allegro Isora",
+          "position": [
+            28.2250358,
+            -16.8375139
+          ],
+          "anchor": "#allegro-isora",
+          "icon": "lodging"
+        }
+      ],
+      "galleryImages": [
+        "/IMG_5558.HEIC.jpg",
+        "/IMG_5561.HEIC.jpg",
+        "/IMG_5562.HEIC.jpg",
+        "/IMG_5563.HEIC.jpg",
+        "/IMG_5715.HEIC.jpg",
+        "/IMG_5768.HEIC.jpg",
+        "/IMG_5863.HEIC.jpg",
+        "/IMG_5963.HEIC.jpg",
+        "/IMG_1027.JPG",
+        "/IMG_20191219_150600.JPG",
+        "/20191213_131159.jpg",
+        "/IMG_0611.HEIC.jpg",
+        "/IMG_0666.HEIC.jpg"
+      ],
+      "embeds": [],
+      "headings": [
+        "waar-verblijven-op-tenerife-onze-beste-tips",
+        "costa-adeje",
+        "familiehotels-in-costa-adeje",
+        "h10-costa-adeje-palace",
+        "lagos-de-fañabé-beach-resort",
+        "gf-isabel",
+        "tagoro-family--fun",
+        "luxe-hotels-in-costa-adeje",
+        "guayarmina-princess",
+        "tivoli-la-caleta",
+        "gf-victoria",
+        "playa-de-las-américas",
+        "hotels-in-playa-de-las-américas",
+        "h10-conquistador",
+        "los-cardones-boutique-village",
+        "puerto-de-la-cruz",
+        "hotels-in-puerto-de-la-cruz",
+        "atlantic-el-tope",
+        "riu-garoe",
+        "golf-del-sur",
+        "hotels-in-golf-del-sur",
+        "bahia-principe-fantasia",
+        "los-gigantes-puerto-de-santiago",
+        "hotels-in-los-gigantes-puerto-de-santiago",
+        "landmar-costa-los-gigantes-family-resort",
+        "allegro-isora",
+        "belangrijke-overwegingen",
+        "transport",
+        "weer-en-ligging",
+        "verzorging",
+        "wanneer-boeken-voor-de-beste-prijzen"
+      ]
+    }
+  },
+  "partnerLinks": [
+    "https://www.beeksebergen.nl/vakantiepark/ttnl/?tt=23641_12_471594_&r=",
+    "https://www.plopsa.com/tracking/kabouter/?tt=27749_12_471594_&r=%2F",
+    "https://tc.tradetracker.net/?c=29743&m=12&a=471594&r=&u=%2F",
+    "https://tc.tradetracker.net/?c=1968&m=12&a=471594&r=&u=",
+    "https://tc.tradetracker.net/?c=5839&m=12&a=471594&r=&u=%2F",
+    "https://www.europarcs.be/dl/?tt=34582_12_471594_&r=",
+    "https://tc.tradetracker.net/?c=19241&m=12&a=471594&r=&u=",
+    "https://www.molenheide.be/park/?tt=4341_12_471594_&r=%2F",
+    "https://www.warredal.be/tt/?tt=37373_12_471594_&r=",
+    "https://www.sunweb.be/nl/vakantie/reizen?tt=1393_12_471594_&r=",
+    "https://analytics.tui.be/c?c=20021&m=12&a=471594&r=&u=%2F",
+    "https://referral.corendon.be/c?c=38103&m=12&a=471594&r=&u=",
+    "https://www.elizawashere.be/reizen?tt=1327_12_471594_&r=%2F",
+    "https://partner.connections.be/c?c=2121&m=12&a=471594&r=&u=",
+    "https://tc.tradetracker.net/?c=28531&m=12&a=471594&r=&u=",
+    "https://www.djoser.be/tradetracker/?tt=2015_12_471594_&r=%2F",
+    "https://www.sawadeereizen.be/verrereis/?tt=1443_12_471594_&r=%2F",
+    "https://www.koningaap.be/tradetracker/?tt=9506_12_471594_&r=%2F",
+    "https://partner.nordic.be/c?c=34334&m=12&a=471594&r=&u=",
+    "https://www.bajabikes.eu/fietshuren/?tt=25742_12_471594_&r=",
+    "https://tc.tradetracker.net/?c=19678&m=12&a=471594&r=&u=%2F",
+    "https://click.transavia.com/tickets/?tt=27948_12_471594_&r=%2F",
+    "https://huureenauto.sunnycars.be/c?c=21133&m=12&a=471594&r=&u=",
+    "https://deals.europeansleeper.eu/c?c=37513&m=12&a=471594&r=&u=",
+    "https://www.atlaszanzibar.be/offers/?tt=38919_12_471594_&r=",
+    "https://www.plopsa.com/tracking/kabouter/?tt=3059_12_471594_&r=%2F",
+    "https://tc.tradetracker.net/?c=13810&m=12&a=471594&r=&u=",
+    "https://tc.tradetracker.net/?c=10943&m=12&a=471594&r=&u="
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "latitude": 28.272251,
+  "longitude": -16.642515,
+  "destinationId": "tenerife",
+  "type": "nature",
+  "mapIcon": "volcano",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_6338.HEIC.jpg" }
+  ]
+}

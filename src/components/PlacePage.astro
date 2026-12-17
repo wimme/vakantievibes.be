@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PlaceMap from './PlaceMap.astro';
+import PhotoGallery from './PhotoGallery.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import BookingSidebar from './BookingSidebar.astro';
+import { getTravelInfo, type getDestinations, type getPlaces } from '../lib/content';
+import { proxyImageSrcset, proxyImageUrl } from '../lib/images';
+import { nl } from '../i18n/nl';
+import { destinationUrl, destinationsUrl } from '../lib/urls';
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getPlaces>>[number];
+  ancestors: Awaited<ReturnType<typeof getDestinations>>;
+}
+
+const { entry, ancestors } = Astro.props;
+const { place, text, destinationText } = entry;
+const { Content } = await render(text);
+const { latitude, longitude } = place.data;
+const cover = place.data.photos[0];
+const bookingLinks = text.data.bookingLinks ?? [];
+const travelInfo = await getTravelInfo(destinationText.data.travelInfo, text.data.locale);
+---
+
+<Base title={text.data.title} description={text.data.description}>
+  <div class:list={['place-hero', { 'place-hero-without-photo': !cover }]}>
+    {cover && <img src={proxyImageUrl(cover.url, 1200)} srcset={proxyImageSrcset(cover.url)} sizes="100vw" alt={text.data.photoAlt[cover.id]} width="1400" height="900" fetchpriority="high" />}
+    <div class="shell place-hero-content">
+      <span class="eyebrow">{destinationText.data.title}</span>
+      <h1>{text.data.title}</h1>
+      {place.data.type !== 'accommodation' && <p>{text.data.description}</p>}
+      <a class="button button-light" href="#location">{nl.place.showMap} <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <Breadcrumbs ancestors={[
+    { label: nl.navigation.home, href: '/' },
+    { label: nl.navigation.destinations, href: destinationsUrl() },
+    ...ancestors.map(({ text }) => ({ label: text.data.title, href: destinationUrl(text.data.path) })),
+    { label: destinationText.data.title, href: destinationUrl(destinationText.data.path) },
+  ]} current={text.data.title} />
+  <div class="shell place-layout">
+    <article class="prose">
+      <Content />
+      {place.data.photos.length > 1 && (
+        <PhotoGallery photos={place.data.photos} photoAlt={text.data.photoAlt} title={text.data.title} />
+      )}
+    </article>
+    <aside class="page-sidebar">
+      <section id="location" class="sidebar-card location">
+        <h2>{nl.place.location}</h2>
+        <p>{destinationText.data.title}</p>
+        <PlaceMap places={[entry]} label={nl.place.mapLabel(text.data.title)} />
+        <p>{latitude}, {longitude}</p>
+      </section>
+      {bookingLinks.length > 0 && (
+        <section class="sidebar-card accommodation-booking">
+          <h2>{nl.place.booking}</h2>
+          <div class="booking-group">
+            <ul>
+              {bookingLinks.map((link) => (
+                <li><a href={link.href} rel={link.affiliate ? 'nofollow sponsored' : undefined}>{link.title} <span aria-hidden="true">↗</span></a></li>
+              ))}
+            </ul>
+          </div>
+          {bookingLinks.some((link) => link.affiliate) && <p class="booking-disclosure">{nl.booking.disclosure}</p>}
+        </section>
+      )}
+      {travelInfo && <BookingSidebar info={travelInfo} showAccommodationCollection={place.data.type !== 'accommodation'} />}
+    </aside>
+  </div>
+</Base>

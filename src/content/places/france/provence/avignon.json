@@ -1,0 +1,25 @@
+{
+  "latitude": 43.951096,
+  "longitude": 4.806635,
+  "destinationId": "france",
+  "type": "city",
+  "mapIcon": "village",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_2506.JPG"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_2392.JPG"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_2375.JPG"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://img.vakantievibes.be/IMG_2456.JPG"
+    }
+  ]
+}

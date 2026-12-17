@@ -1,0 +1,11 @@
+{
+  "latitude": 51.887699,
+  "longitude": 4.63785,
+  "destinationId": "netherlands",
+  "type": "landmark",
+  "mapIcon": "windmill",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_20190502_172451.JPG" },
+    { "id": "windmills", "url": "https://img.vakantievibes.be/IMG_20190502_172831.JPG" }
+  ]
+}

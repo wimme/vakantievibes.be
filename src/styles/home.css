@@ -1,0 +1,166 @@
+.home-design {
+  --home-ink: #263d36;
+  --home-accent: #3d604d;
+  --home-paper: #fffdf8;
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.home-design h1,
+.home-design h2 {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.home-design p { color: #4c5b52; }
+.home-design .eyebrow {
+  color: var(--home-accent);
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.home-design .button {
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 1px solid var(--home-ink);
+  font-size: .9rem;
+  transition: background-color .18s, color .18s;
+}
+.home-design .button-outline { background: transparent; color: var(--home-ink); }
+.home-design .button-outline:hover { background: var(--home-ink); color: white; }
+.home-design .button:focus-visible { outline: 3px solid #446e54; outline-offset: 4px; }
+
+.home-design .home-hero {
+  min-height: min(760px, 90svh);
+  padding: 160px 0 145px;
+  align-items: center;
+}
+.home-design .home-hero::after {
+  background: linear-gradient(180deg, #000000a6, transparent 30%), linear-gradient(90deg, #000000c7, #00000080 46%, #0000001a 100%);
+}
+.home-design .home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 42px;
+  background: var(--home-paper);
+  clip-path: polygon(0 74%, 18% 100%, 55% 40%, 79% 4%, 100% 35%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.home-design .home-hero-content { position: relative; }
+.home-design .home-hero-content :is(.eyebrow, h1, p) { color: #fff; text-shadow: none; }
+.home-design .home-hero h1 {
+  max-width: 720px;
+  margin: 20px 0 22px;
+  font-size: clamp(3.2rem, 6vw, 5.7rem);
+  line-height: 1.02;
+}
+.home-design .home-hero-content p { max-width: 530px; margin-bottom: 32px; color: #fffdf8; font-size: 1.08rem; }
+.home-design .home-hero .button { border-color: #e4c978; background: #e4c978; color: #1d352c; }
+.home-design .home-hero .button:hover { border-color: #f3dfa3; background: #f3dfa3; }
+.home-design .home-hero-caption {
+  bottom: 54px;
+  padding: 8px 12px;
+  border-left: 2px solid #fff;
+  border-radius: 0;
+  background: #0009;
+  color: white;
+  font: 700 1.1rem/1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  text-align: left;
+  text-shadow: none;
+}
+.home-design .home-hero-caption small { font: 600 .68rem/1.5 system-ui, sans-serif; letter-spacing: .04em; }
+
+.home-design .home-content { padding-top: 88px; }
+.home-design .map-feature {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 68px;
+  margin-bottom: 96px;
+}
+.home-design .map-feature h2,
+.home-design .destination-feature h2 {
+  margin: 14px 0 20px;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+.home-design .map-feature p,
+.home-design .destination-feature p { margin: 0 0 28px; font-size: 1.04rem; }
+.home-design .map-feature .place-map { border-radius: 3px; box-shadow: 12px 12px 0 #e1e9df; }
+.home-design .map-feature .place-map-canvas { height: 390px; }
+
+.home-design .destination-feature {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+  background: #edf2eb;
+}
+.home-design .destination-feature img { height: 100%; min-height: 400px; border-radius: 0; }
+.home-design .destination-feature > div { padding: clamp(32px, 5vw, 70px); }
+.home-design .destination-feature h2 { font-size: clamp(2.8rem, 5vw, 4.5rem); }
+
+.home-design .home-inspiration {
+  position: relative;
+  margin-top: 92px;
+  padding: 98px 0 104px;
+  background: #f0f4ee;
+}
+.home-design .home-inspiration::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 42px;
+  background: #f0f4ee;
+  clip-path: polygon(0 65%, 24% 10%, 55% 50%, 78% 0, 100% 48%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.home-design .home-inspiration-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.home-design .home-inspiration-heading h2 { margin: 14px 0; font-size: clamp(2.2rem, 4vw, 3.5rem); }
+.home-design .home-inspiration-heading p { max-width: 600px; margin: 0; }
+.home-design .home-inspiration-heading .button { flex-shrink: 0; }
+.home-design .home-inspiration-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+.home-design .home-inspiration-cards > .cards { display: contents; }
+.home-design .home-inspiration .card-image { border-radius: 0; }
+.home-design .home-inspiration .card-image img { transition: transform .25s ease; }
+.home-design .home-inspiration .card-image:hover img { transform: scale(1.035); }
+.home-design .home-inspiration .card-meta { margin-top: 16px; color: var(--home-accent); font-weight: 700; }
+.home-design .home-inspiration .card h3 { margin: 8px 0; font: 700 1.5rem/1.2 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+.home-design .home-inspiration .card h3 a:hover { color: var(--home-accent); }
+
+@media (max-width: 700px) {
+  .home-design .home-hero { min-height: 660px; min-height: 85svh; padding: 150px 0 130px; }
+  .home-design .home-hero::after {
+    background: linear-gradient(180deg, #000000b3, #00000066 35%, #000000bf 100%);
+  }
+  .home-design .home-hero h1 { font-size: clamp(2.8rem, 11vw, 4.1rem); }
+  .home-design .home-hero-content p { font-size: 1rem; }
+  .home-design .home-hero-caption { left: 20px; right: auto; bottom: 48px; }
+  .home-design .home-content { padding-top: 56px; }
+  .home-design .map-feature { grid-template-columns: 1fr; gap: 28px; margin-bottom: 70px; }
+  .home-design .map-feature .place-map { margin-right: 10px; box-shadow: 10px 10px 0 #e1e9df; }
+  .home-design .map-feature .place-map-canvas { height: 300px; }
+  .home-design .destination-feature { grid-template-columns: 1fr; }
+  .home-design .destination-feature img { height: 280px; min-height: 0; }
+  .home-design .destination-feature > div { padding: 32px 26px 36px; }
+  .home-design .home-inspiration { margin-top: 70px; padding: 64px 0 72px; }
+  .home-design .home-inspiration-heading { align-items: start; flex-direction: column; gap: 22px; }
+  .home-design .home-inspiration-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; }
+}
+
+@media (max-width: 360px) {
+  .home-design .home-inspiration-cards { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-design .button, .home-design .home-inspiration .card-image img { transition: none; }
+}

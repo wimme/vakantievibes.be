@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { nl } from '../../i18n/nl';
+---
+
+<Base title={nl.inspiration.title} description={nl.inspiration.description} solidHeader>
+  <Breadcrumbs ancestors={[{ label: nl.navigation.home, href: '/' }]} current={nl.inspiration.title} />
+  <section class="shell guides-index">
+    <h1>{nl.inspiration.title}</h1>
+    <p>{nl.inspiration.description}</p>
+    <div class="cards inspiration-themes">
+      {nl.inspiration.themes.map((theme) => (
+        <article class="inspiration-theme">
+          <h2><a href={`/inspiratie/${theme.slug}/`}>{theme.title}</a></h2>
+          <p>{theme.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

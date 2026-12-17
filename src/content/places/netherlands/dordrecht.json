@@ -1,0 +1,12 @@
+{
+  "latitude": 51.813849,
+  "longitude": 4.66412,
+  "destinationId": "netherlands",
+  "type": "city",
+  "mapIcon": "city",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_20190502_184537.JPG" },
+    { "id": "city", "url": "https://img.vakantievibes.be/IMG_20190502_184605.JPG" },
+    { "id": "city-2", "url": "https://img.vakantievibes.be/IMG_20190501_193240.JPG" }
+  ]
+}

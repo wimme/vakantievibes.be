@@ -1,0 +1,27 @@
+{
+  "accommodationCollectionId": "spanje/canarische-eilanden/tenerife/verblijftips",
+  "groups": [
+    {
+      "title": "Pakketreizen",
+      "links": [
+        { "title": "TUI", "href": "https://analytics.tui.be/c?c=20021&m=12&a=471594&r=&u=%2Fnl%2Fvakantie%2Fspanje%2Ftenerife", "affiliate": true },
+        { "title": "Corendon", "href": "https://referral.corendon.be/c?c=38103&m=12&a=471594&r=&u=%2Fspanje%2Fcanarische-eilanden%2Ftenerife", "affiliate": true },
+        { "title": "Sunweb", "href": "https://www.sunweb.be/nl/vakantie/reizen?tt=1393_12_471594_&r=%2Fnl%2Fvakantie%2Fspanje%2Ftenerife", "affiliate": true },
+        { "title": "Eliza was here", "href": "https://www.elizawashere.be/reizen?tt=1327_12_471594_&r=%2Fspanje%2Ftenerife", "affiliate": true }
+      ]
+    },
+    {
+      "title": "Vluchten",
+      "links": [
+        { "title": "TUI fly", "href": "https://tc.tradetracker.net/?c=19678&m=12&a=471594&r=&u=%2Fnl%2Fvliegtickets%2Fspanje%2Ftenerife", "affiliate": true },
+        { "title": "Transavia", "href": "https://click.transavia.com/tickets/?tt=27948_12_471594_&r=%2Fbestemmingen%2Fnl-be%2Fspanje%2Ftenerife", "affiliate": true }
+      ]
+    },
+    {
+      "title": "Huurauto",
+      "links": [
+        { "title": "Sunnycars", "href": "https://huureenauto.sunnycars.be/c?c=21133&m=12&a=471594&r=&u=%2Fauto-huren%2Ftenerife%2F", "affiliate": true }
+      ]
+    }
+  ]
+}

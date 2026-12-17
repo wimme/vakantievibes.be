@@ -1,0 +1,32 @@
+---
+import type { getTravelInfo } from '../lib/content';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  info: NonNullable<Awaited<ReturnType<typeof getTravelInfo>>>;
+  showAccommodationCollection?: boolean;
+}
+
+const { info, showAccommodationCollection = true } = Astro.props;
+---
+
+{showAccommodationCollection && info.accommodationCollection && info.accommodationCollection.href !== Astro.url.pathname && (
+  <section class="sidebar-card accommodation-collection">
+    <h2>{nl.booking.accommodation}</h2>
+    <p><a href={info.accommodationCollection.href}>{info.accommodationCollection.title}</a></p>
+  </section>
+)}
+<section class="sidebar-card booking">
+  <h2>{nl.booking.title}</h2>
+  {info.groups.map((group) => (
+    <div class="booking-group">
+      <h3>{group.title}</h3>
+      <ul>
+        {group.links.map((link) => (
+          <li><a href={link.href} rel={link.affiliate ? 'nofollow sponsored' : undefined}>{link.title} <span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  {info.groups.some((group) => group.links.some((link) => link.affiliate)) && <p class="booking-disclosure">{nl.booking.sidebarDisclosure}</p>}
+</section>

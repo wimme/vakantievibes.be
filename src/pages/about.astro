@@ -1,0 +1,52 @@
+---
+import InformationPage from '../components/InformationPage.astro';
+import { Content, frontmatter } from '../content/pages/nl/about.md';
+---
+
+<InformationPage title={frontmatter.title} description={frontmatter.description} articleClass="about-page">
+  <Content />
+</InformationPage>
+
+<style is:global>
+  .about-page h1 {
+    margin-bottom: 20px;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+  }
+  .about-page h1::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 3px;
+    margin-top: 20px;
+    background: #d6b763;
+  }
+  .about-page .prose {
+    display: flow-root;
+    max-width: 860px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .about-page .prose > p:first-child {
+    margin: 0 0 24px;
+    color: #263d36;
+    font: 700 clamp(1.35rem, 2.5vw, 1.7rem)/1.3 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  }
+  .about-page .information-portrait {
+    display: block;
+    float: right;
+    width: min(36%, 280px);
+    height: auto;
+    margin: 0 0 24px 36px;
+    border-radius: 50%;
+  }
+  .about-page .prose a { color: #25473c; font-weight: 650; }
+  @media (max-width: 440px) {
+    .about-page .information-portrait {
+      float: none;
+      width: min(70%, 240px);
+      margin: 0 auto 28px;
+    }
+  }
+</style>

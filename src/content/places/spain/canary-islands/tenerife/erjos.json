@@ -1,0 +1,10 @@
+{
+  "latitude": 28.318918,
+  "longitude": -16.796801,
+  "destinationId": "tenerife",
+  "type": "walking",
+  "mapIcon": "town",
+  "photos": [
+    { "id": "erjos", "url": "https://img.vakantievibes.be/IMG_1508.JPG" }
+  ]
+}

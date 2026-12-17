@@ -1,0 +1,107 @@
+---
+import DestinationPage from '../components/DestinationPage.astro';
+import DestinationsPage from '../components/DestinationsPage.astro';
+import PlacePage from '../components/PlacePage.astro';
+import MapPage from '../components/MapPage.astro';
+import GuidePage from '../components/GuidePage.astro';
+import GuidesPage from '../components/GuidesPage.astro';
+import { getDestinations, getGuides, getPlaces } from '../lib/content';
+import { nl } from '../i18n/nl';
+import { explorePages, exploreUrl, matchesExploreFilter, sortExplorePlaces } from '../lib/explore';
+import { mapBounds } from '../lib/map-content';
+import { destinationAncestors } from '../lib/places';
+import migrations from '../content/legacy-marker-migrations.json';
+
+export async function getStaticPaths() {
+  const [destinations, places, allGuides] = await Promise.all([getDestinations(), getPlaces(), getGuides()]);
+  const guides = allGuides.filter((guide) => guide.data.locale === 'nl')
+    .sort((a, b) => b.data.date.localeCompare(a.data.date));
+  const destinationPaths = destinations
+    .filter(({ text }) => text.data.locale === 'nl')
+    .map((entry) => {
+      const localized = destinations.filter(({ text }) => text.data.locale === entry.text.data.locale);
+      const descendants = localized.filter((candidate) =>
+        destinationAncestors(candidate, localized).some(({ destination }) => destination.id === entry.destination.id),
+      );
+      const ids = new Set([entry.destination.id, ...descendants.map(({ destination }) => destination.id)]);
+      return {
+        params: { path: `${nl.paths.destination}/${entry.text.data.path}` },
+        props: {
+          kind: 'destination' as const,
+          entry,
+          ancestors: destinationAncestors(entry, localized),
+          children: descendants.filter(({ destination }) => destination.data.parentId === entry.destination.id),
+          places: places.filter((place) => ids.has(place.destination.id) && place.text.data.locale === entry.text.data.locale),
+          guides: guides.filter((guide) => guide.data.destinationId && ids.has(guide.data.destinationId)),
+        },
+      };
+    });
+  const placePaths = places
+    .filter(({ text }) => text.data.locale === 'nl')
+    .map((entry) => ({
+      params: { path: `${nl.paths.place}/${entry.text.data.slug}` },
+      props: {
+        kind: 'place' as const,
+        entry,
+        ancestors: destinationAncestors({ destination: entry.destination, text: entry.destinationText }, destinations),
+      },
+    }));
+  const mapPlaces = sortExplorePlaces(places.filter(({ text }) => text.data.locale === 'nl'));
+  const bounds = mapBounds(mapPlaces);
+  const filterBounds: Record<string, [number, number, number, number]> = { all: bounds };
+  const mapListings = explorePages(mapPlaces);
+  for (const type of mapListings[0].types) {
+    filterBounds[type] = mapBounds(mapPlaces.filter(({ place }) => matchesExploreFilter(place.data.type, type)));
+  }
+  const mapPaths = mapListings.map((listing) => ({
+    params: { path: exploreUrl(listing.filter, listing.page).slice(1, -1) },
+    props: { kind: 'map' as const, places: mapPlaces, listing, filterBounds },
+  }));
+  const guidePaths = guides.map((guide) => {
+    const placeIds = new Set(migrations.filter((item) => item.source.post === guide.data.source).map((item) => item.placeId));
+    for (const group of guide.data.groups ?? []) for (const item of group.places) placeIds.add(item.placeId);
+    const destination = destinations.find(({ destination, text }) =>
+      destination.id === guide.data.destinationId && text.data.locale === guide.data.locale,
+    );
+    return {
+      params: { path: guide.data.path },
+      props: {
+        kind: 'guide' as const,
+        guide,
+        destinations: destination ? [...destinationAncestors(destination, destinations), destination] : [],
+        places: places.filter(({ place, text }) => placeIds.has(place.id) && text.data.locale === guide.data.locale),
+      },
+    };
+  });
+  const guideIndex = { params: { path: nl.paths.guides }, props: { kind: 'guideIndex' as const, guides } };
+  const destinationIndex = {
+    params: { path: nl.paths.destinations },
+    props: {
+      kind: 'destinationIndex' as const,
+      countries: destinations.filter(({ destination, text }) => text.data.locale === 'nl' && destination.data.type === 'country')
+        .sort((a, b) => a.text.data.title.localeCompare(b.text.data.title, 'nl-BE')),
+    },
+  };
+  const paths = [...destinationPaths, ...placePaths, ...mapPaths, ...guidePaths, guideIndex, destinationIndex];
+  const seen = new Set<string>();
+  for (const { params } of paths) {
+    if (seen.has(params.path)) throw new Error(`Duplicate page path "${params.path}".`);
+    seen.add(params.path);
+  }
+  return paths;
+}
+
+const props = Astro.props;
+---
+
+{props.kind === 'place'
+  ? <PlacePage entry={props.entry} ancestors={props.ancestors} />
+  : props.kind === 'destination'
+    ? <DestinationPage entry={props.entry} ancestors={props.ancestors} children={props.children} places={props.places} guides={props.guides} />
+    : props.kind === 'guide'
+      ? <GuidePage guide={props.guide} destinations={props.destinations} places={props.places} />
+      : props.kind === 'guideIndex'
+        ? <GuidesPage guides={props.guides} />
+        : props.kind === 'destinationIndex'
+          ? <DestinationsPage countries={props.countries} />
+          : <MapPage places={props.places} listing={props.listing} filterBounds={props.filterBounds} />}

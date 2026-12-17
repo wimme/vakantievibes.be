@@ -1,0 +1,17 @@
+{
+  "latitude": 39.5166296,
+  "longitude": 3.3097726,
+  "destinationId": "mallorca",
+  "type": "beach",
+  "mapIcon": "beach",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_8028.HEIC.jpg"
+    },
+    { "id": "cala-anguila-1", "url": "https://img.vakantievibes.be/IMG_8025.HEIC.jpg" },
+    { "id": "cala-anguila-2", "url": "https://img.vakantievibes.be/IMG_8001.HEIC.jpg" },
+    { "id": "cala-anguila-3", "url": "https://img.vakantievibes.be/IMG_8535.HEIC.jpg" },
+    { "id": "cala-mendia", "url": "https://img.vakantievibes.be/IMG_8013.HEIC.jpg" }
+  ]
+}

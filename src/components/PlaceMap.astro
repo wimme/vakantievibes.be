@@ -1,0 +1,294 @@
+---
+import type { getPlaces } from '../lib/content';
+import { nl } from '../i18n/nl';
+import { mapBounds, mapPlace } from '../lib/map-content';
+import type { ExploreFilter } from '../lib/explore';
+
+interface Props {
+  places: Awaited<ReturnType<typeof getPlaces>>;
+  label: string;
+  scope?: string;
+  filter?: ExploreFilter;
+  bounds?: [number, number, number, number];
+}
+
+const { places, label, scope = 'all', filter = 'all' } = Astro.props;
+const bounds = Astro.props.bounds ?? mapBounds(places);
+const singlePlace = places.length === 1 ? mapPlace(places[0]) : undefined;
+---
+
+<div class="place-map" data-bounds={JSON.stringify(bounds)} data-place={singlePlace && JSON.stringify(singlePlace)} data-scope={scope} data-filter={filter} data-token={import.meta.env.PUBLIC_MAPBOX_ACCESS_TOKEN}>
+  <div class="external-consent" data-map-consent>
+    <p>{nl.map.consent} <a href="/privacy/">{nl.trails.privacy}</a></p>
+    <button class="button button-outline" type="button" data-map-load hidden>{nl.map.load}</button>
+    <noscript><p>{nl.map.unavailable}</p></noscript>
+  </div>
+  <div class="place-map-canvas" role="region" aria-label={label} hidden></div>
+  <p class="place-map-status" role="status" hidden></p>
+</div>
+
+<script>
+  import 'mapbox-gl/dist/mapbox-gl.css';
+  import { nl } from '../i18n/nl';
+  import { proxyImageSrcset } from '../lib/images';
+  import { isExploreFilter, matchesExploreFilter } from '../lib/explore';
+  import { MAP_ICON_COLORS, type MapIcon } from '../lib/map-icons';
+  import { MAP_ZOOMS, mapCell, tileIntersectsBounds, type MapGroup, type MapPlace, type MapTile } from '../lib/map-tiles';
+  import markerIconsUrl from '../assets/map-icons.svg?url';
+
+  function createMarker(markerIcon: MapIcon) {
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.className = 'place-marker';
+    element.style.setProperty('--marker-color', MAP_ICON_COLORS[markerIcon]);
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 15 15');
+    icon.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `${markerIconsUrl}#${markerIcon}`);
+    icon.append(use);
+    element.append(icon);
+    return element;
+  }
+
+  async function initializeMap(element: HTMLElement) {
+    const canvas = element.querySelector<HTMLElement>('.place-map-canvas');
+    const status = element.querySelector<HTMLElement>('.place-map-status');
+    if (!canvas || !status || !element.dataset.bounds || !element.dataset.scope || !element.dataset.token) {
+      console.error('Map configuration is incomplete.');
+      return;
+    }
+
+    try {
+      const singlePlace: MapPlace | undefined = element.dataset.place ? JSON.parse(element.dataset.place) : undefined;
+      status.textContent = nl.map.loading;
+      const { default: mapboxgl } = await import('mapbox-gl');
+      const bounds: [number, number, number, number] = JSON.parse(element.dataset.bounds);
+      const singlePoint = bounds[0] === bounds[2] && bounds[1] === bounds[3];
+
+      const map = new mapboxgl.Map({
+        container: canvas,
+        accessToken: element.dataset.token,
+        style: 'mapbox://styles/mapbox/standard',
+        projection: 'mercator',
+        center: [bounds[0], bounds[1]],
+        zoom: 12,
+        cooperativeGestures: true,
+        language: nl.lang,
+        locale: nl.map.controls,
+        ...(!singlePoint ? { bounds: [[bounds[0], bounds[1]], [bounds[2], bounds[3]]], fitBoundsOptions: { padding: 50, maxZoom: 10 } } : {}),
+      });
+      map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+
+      let failed = false;
+      map.on('error', (event) => {
+        failed = true;
+        status.hidden = false;
+        status.textContent = nl.map.partialFailure;
+        console.error('Mapbox map error:', event.error);
+      });
+      const tiles = new Map<string, Promise<MapTile>>();
+      const getTile = (key: string) => {
+        let tile = tiles.get(key);
+        if (!tile) {
+          // Astro's dev server enforces trailingSlash even on JSON endpoints; static hosts serve the file without it.
+          const suffix = import.meta.env.DEV ? '.json/' : '.json';
+          tile = fetch(`/map-data/nl/${element.dataset.scope}/${key}${suffix}`).then((response) => {
+            if (!response.ok) throw new Error(`Map data ${key}: HTTP ${response.status}`);
+            return response.json() as Promise<MapTile>;
+          }).catch((error: unknown) => {
+            if (tiles.get(key) === tile) tiles.delete(key);
+            throw error;
+          });
+          tiles.set(key, tile);
+          if (tiles.size > 128) {
+            const oldest = tiles.keys().next().value;
+            if (oldest) tiles.delete(oldest);
+          }
+        } else {
+          tiles.delete(key);
+          tiles.set(key, tile);
+        }
+        return tile;
+      };
+      let rendered: InstanceType<typeof mapboxgl.Marker>[] = [];
+      let renderedZoom = 0;
+      let popup: InstanceType<typeof mapboxgl.Popup> | undefined;
+      let revision = 0;
+
+      const highlight = () => {
+        const coordinates: [number, number] | undefined = element.dataset.highlight
+          ? JSON.parse(element.dataset.highlight) : undefined;
+        const cell = coordinates ? mapCell(coordinates[1], coordinates[0], renderedZoom) : undefined;
+        for (const marker of rendered) {
+          const position = marker.getLngLat();
+          marker.getElement().classList.toggle('is-highlighted', cell !== undefined && mapCell(position.lng, position.lat, renderedZoom) === cell);
+        }
+      };
+      element.addEventListener('placehighlightchange', highlight);
+
+      const placeLink = (marker: MapPlace) => {
+        const link = document.createElement('a');
+        link.href = marker.url;
+        link.className = 'map-popup-link';
+        if (marker.image) {
+          const image = document.createElement('img');
+          image.srcset = proxyImageSrcset(marker.image, [300, 600, 800]);
+          image.sizes = '200px';
+          image.src = marker.image;
+          image.alt = '';
+          image.loading = 'lazy';
+          image.className = 'map-popup-image';
+          link.append(image);
+        }
+        const content = document.createElement('span');
+        content.className = 'map-popup-text';
+        const type = document.createElement('span');
+        type.className = 'map-popup-type';
+        type.textContent = marker.typeLabel;
+        const title = document.createElement('strong');
+        title.textContent = marker.title;
+        content.append(type, title);
+        link.append(content);
+        return link;
+      };
+      const showPopup = (group: MapGroup) => {
+        popup?.remove();
+        const content = document.createElement('div');
+        if (group.place) content.append(placeLink(group.place));
+        else for (const member of group.members ?? []) content.append(placeLink(member));
+        popup = new mapboxgl.Popup({ offset: 25 }).setLngLat([group.longitude, group.latitude]).setDOMContent(content).addTo(map);
+        popup.getElement()?.querySelector('button')?.setAttribute('aria-label', nl.map.close);
+      };
+      const renderGroups = (groups: MapGroup[], zoom: number) => {
+        popup?.remove();
+        rendered.forEach((marker) => marker.remove());
+        renderedZoom = zoom;
+        rendered = groups.map((group) => {
+          const button = group.place
+            ? createMarker(group.place.icon)
+            : document.createElement('button');
+          if (!group.place) {
+            button.type = 'button';
+            button.className = 'place-marker place-marker--cluster';
+            button.textContent = String(group.count);
+          }
+          button.setAttribute('aria-label', group.place?.title ?? nl.map.cluster(group.count));
+          button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            if (group.place || group.members) showPopup(group);
+            else {
+              const nextZoom = MAP_ZOOMS.find((level) => level > zoom);
+              if (nextZoom !== undefined && group.bounds) {
+                map.fitBounds([[group.bounds[0], group.bounds[1]], [group.bounds[2], group.bounds[3]]], {
+                  padding: 30,
+                  maxZoom: nextZoom,
+                }, { viewportInteraction: true });
+              }
+            }
+          });
+          const marker = new mapboxgl.Marker({ element: button, anchor: 'center' })
+            .setLngLat([group.longitude, group.latitude]).addTo(map);
+          button.setAttribute('role', 'button');
+          return marker;
+        });
+        highlight();
+      };
+
+      const update = async () => {
+        const current = ++revision;
+        const filter = element.dataset.filter || 'all';
+        if (!isExploreFilter(filter)) {
+          status.hidden = false;
+          status.textContent = nl.map.partialFailure;
+          console.error('Map filter is invalid.');
+          return;
+        }
+        if (singlePlace) {
+          renderGroups(matchesExploreFilter(singlePlace.type, filter)
+            ? [{ latitude: singlePlace.latitude, longitude: singlePlace.longitude, count: 1, place: singlePlace }]
+            : [], 0);
+          return;
+        }
+        const zoom = [...MAP_ZOOMS].reverse().find((level) => level <= map.getZoom()) ?? 0;
+        const bounds = map.getBounds();
+        if (!bounds) return;
+        const visible = (key: string) => tileIntersectsBounds(key, bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth());
+        const collect = async (key: string): Promise<MapGroup[]> => {
+          if (!visible(key)) return [];
+          const tile = await getTile(key);
+          if (Number(key.split('/')[0]) === zoom) return tile.groups[filter] ?? [];
+          return (await Promise.all(tile.children.map(collect))).flat();
+        };
+        try {
+          const groups = await collect('0/0/0');
+          if (current !== revision) return;
+          renderGroups(groups, zoom);
+          if (!failed) status.hidden = true;
+        } catch (error) {
+          if (current !== revision) return;
+          renderGroups([], zoom);
+          status.hidden = false;
+          status.textContent = nl.map.partialFailure;
+          console.error('Could not load map data:', error);
+        }
+      };
+      let loaded = false;
+      let trackingViewport = false;
+      map.on('load', () => {
+        loaded = true;
+        if (singlePlace && !failed) status.hidden = true;
+        void update();
+      });
+      map.on('moveend', (event) => {
+        void update();
+        if (loaded && !('viewportReset' in event && event.viewportReset === true)) {
+          if ((event.originalEvent && event.originalEvent.type !== 'resize') || ('viewportInteraction' in event && event.viewportInteraction === true)) trackingViewport = true;
+          const visible = map.getBounds();
+          if (trackingViewport && visible) element.dispatchEvent(new CustomEvent('placeviewportchange', {
+            detail: [visible.getWest(), visible.getSouth(), visible.getEast(), visible.getNorth()],
+          }));
+        }
+      });
+      element.addEventListener('placefilterchange', () => {
+        trackingViewport = false;
+        renderGroups([], 0);
+        void update();
+        const nextBounds = element.dataset.bounds;
+        if (!nextBounds) {
+          status.hidden = false;
+          status.textContent = nl.map.partialFailure;
+          console.error('Map filter bounds are missing.');
+          return;
+        }
+        const next: [number, number, number, number] = JSON.parse(nextBounds);
+        if (next[0] === next[2] && next[1] === next[3]) {
+          map.easeTo({ center: [next[0], next[1]], zoom: 12 }, { viewportReset: true });
+        } else {
+          map.fitBounds([[next[0], next[1]], [next[2], next[3]]], { padding: 50, maxZoom: 10 }, { viewportReset: true });
+        }
+      });
+    } catch (error) {
+      status.textContent = nl.map.failure;
+      console.error('Could not initialize the map:', error);
+    }
+  }
+
+  for (const element of document.querySelectorAll<HTMLElement>('.place-map')) {
+    const prompt = element.querySelector<HTMLElement>('[data-map-consent]');
+    const button = element.querySelector<HTMLButtonElement>('[data-map-load]');
+    const canvas = element.querySelector<HTMLElement>('.place-map-canvas');
+    const status = element.querySelector<HTMLElement>('.place-map-status');
+    if (!prompt || !button || !canvas || !status) {
+      console.error('Map consent controls are missing.');
+      continue;
+    }
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      prompt.hidden = true;
+      canvas.hidden = false;
+      status.hidden = false;
+      void initializeMap(element);
+    }, { once: true });
+  }
+</script>

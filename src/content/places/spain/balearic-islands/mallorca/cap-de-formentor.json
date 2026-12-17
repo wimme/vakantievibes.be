@@ -1,0 +1,25 @@
+{
+  "latitude": 39.947222,
+  "longitude": 3.180833,
+  "destinationId": "mallorca",
+  "type": "nature",
+  "mapIcon": "lighthouse",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_4285.HEIC.jpg"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_4311.HEIC.jpg"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_4292.HEIC.jpg"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://img.vakantievibes.be/IMG_4331.HEIC.jpg"
+    }
+  ]
+}

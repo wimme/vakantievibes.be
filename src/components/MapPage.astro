@@ -1,0 +1,328 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PlaceCards from './PlaceCards.astro';
+import PlaceMap from './PlaceMap.astro';
+import type { getPlaces } from '../lib/content';
+import { explorePages, exploreUrl } from '../lib/explore';
+import { nl } from '../i18n/nl';
+
+type Places = Awaited<ReturnType<typeof getPlaces>>;
+interface Props {
+  places: Places;
+  listing: ReturnType<typeof explorePages<Places[number]>>[number];
+  filterBounds: Record<string, [number, number, number, number]>;
+}
+
+const { places, listing, filterBounds } = Astro.props;
+const { filter, page, pages, total, results, types } = listing;
+---
+
+<Base title={nl.explore.title} description={nl.explore.description} solidHeader>
+  <Breadcrumbs ancestors={[{ label: nl.navigation.home, href: '/' }]} current={nl.navigation.map} />
+  <section class="shell map-page">
+    <h1>{nl.explore.title}</h1>
+    <p>{nl.explore.intro}</p>
+    {places.length > 0 ? (
+      <div class="map-explore" data-filter={filter} data-page={page} data-pages={pages}>
+        <nav class="map-filters" aria-label={nl.explore.filters}>
+          <span>{nl.explore.filters}</span>
+          <a href={exploreUrl('all')} data-filter="all" data-bounds={JSON.stringify(filterBounds.all)} aria-current={filter === 'all' ? 'page' : undefined}>{nl.explore.all}</a>
+          {types.map((type) => (
+            <a href={exploreUrl(type)} data-filter={type} data-bounds={JSON.stringify(filterBounds[type])} aria-current={filter === type ? 'page' : undefined}>{nl.placeTypes[type]}</a>
+          ))}
+        </nav>
+        <div class="map-explore-layout">
+          <div class="map-explore-map">
+            <PlaceMap places={places} bounds={filterBounds[filter]} filter={filter} label={nl.explore.mapLabel} />
+          </div>
+          <section class="map-explore-results" aria-labelledby="map-results-heading">
+            <h2 id="map-results-heading"><span data-result-label>{nl.explore.results}</span> <span data-result-count aria-live="polite">{total}</span></h2>
+            <PlaceCards places={results} imageSizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1240px) calc(42.553vw - 45.96px), 482px" />
+            <p data-list-empty hidden>{nl.explore.viewportEmpty}</p>
+            <p data-list-status role="status"></p>
+            <button type="button" class="button button-outline" data-list-retry hidden>{nl.explore.retry}</button>
+            <nav class="map-pagination" aria-label={nl.explore.pagination}>
+              <a data-previous rel="prev" href={page > 1 ? exploreUrl(filter, page - 1) : undefined} hidden={page <= 1}>{nl.explore.previous}</a>
+              <a data-more rel="next" href={page < pages ? exploreUrl(filter, page + 1) : undefined} hidden={page >= pages}>{nl.explore.more}</a>
+            </nav>
+          </section>
+        </div>
+      </div>
+    ) : <p>{nl.explore.empty}</p>}
+  </section>
+</Base>
+
+<script>
+  import { nl } from '../i18n/nl';
+  import { EXPLORE_PAGE_SIZE, exploreUrl, isExploreFilter } from '../lib/explore';
+  import { queryExploreIndex, type Bounds, type SpatialNode, type SpatialPlace } from '../lib/explore-spatial';
+
+  for (const explorer of document.querySelectorAll<HTMLElement>('.map-explore')) {
+    const controls = explorer.querySelector<HTMLElement>('.map-filters');
+    const map = explorer.querySelector<HTMLElement>('.place-map');
+    const count = explorer.querySelector<HTMLElement>('[data-result-count]');
+    const label = explorer.querySelector<HTMLElement>('[data-result-label]');
+    const cards = explorer.querySelector<HTMLElement>('.map-explore-results .cards');
+    const empty = explorer.querySelector<HTMLElement>('[data-list-empty]');
+    const status = explorer.querySelector<HTMLElement>('[data-list-status]');
+    const retry = explorer.querySelector<HTMLButtonElement>('[data-list-retry]');
+    const previous = explorer.querySelector<HTMLAnchorElement>('[data-previous]');
+    const more = explorer.querySelector<HTMLAnchorElement>('[data-more]');
+    if (!controls || !map || !count || !label || !cards || !empty || !status || !retry || !previous || !more) {
+      console.error('Place list could not be initialized.');
+      continue;
+    }
+
+    let revision = 0;
+    let loading = false;
+    let autoLoad = true;
+    let viewport: Bounds | undefined;
+    let hovered: HTMLElement | null = null;
+    let focused: HTMLElement | null = null;
+    const highlight = () => {
+      const card = focused ?? hovered;
+      if (card?.dataset.latitude && card.dataset.longitude) {
+        map.dataset.highlight = JSON.stringify([Number(card.dataset.latitude), Number(card.dataset.longitude)]);
+      } else {
+        delete map.dataset.highlight;
+      }
+      map.dispatchEvent(new Event('placehighlightchange'));
+    };
+    const cardFor = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLElement>('.card[data-latitude][data-longitude]') : null;
+    cards.addEventListener('mouseover', (event) => {
+      hovered = cardFor(event.target);
+      highlight();
+    });
+    cards.addEventListener('mouseout', (event) => {
+      hovered = cardFor(event.relatedTarget);
+      highlight();
+    });
+    cards.addEventListener('focusin', (event) => {
+      focused = cardFor(event.target);
+      highlight();
+    });
+    cards.addEventListener('focusout', (event) => {
+      focused = cardFor(event.relatedTarget);
+      highlight();
+    });
+
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      if (autoLoad && !loading && document.activeElement !== more && entries.some((entry) => entry.isIntersecting) && more.href && !more.hidden) {
+        if (viewport) void loadVisible(true);
+        else void load(more.href, true);
+      }
+    }, { rootMargin: '200px' }) : undefined;
+
+    const load = async (url: string, append: boolean, focusNew = false) => {
+      const current = ++revision;
+      loading = true;
+      observer?.unobserve(more);
+      status.textContent = nl.explore.loading;
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Place list: HTTP ${response.status}`);
+        const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const next = parsed.querySelector<HTMLElement>('.map-explore');
+        const nextCards = next?.querySelector<HTMLElement>('.map-explore-results .cards');
+        const nextCount = next?.querySelector<HTMLElement>('[data-result-count]');
+        const nextMore = next?.querySelector<HTMLAnchorElement>('[data-more]');
+        const nextPrevious = next?.querySelector<HTMLAnchorElement>('[data-previous]');
+        const nextSelection = next?.querySelector<HTMLAnchorElement>('a[data-filter][aria-current="page"]');
+        if (!next || !nextCards || !nextCount || !nextMore || !nextPrevious || !next.dataset.filter || !nextSelection?.dataset.bounds) {
+          throw new Error('Place list response is incomplete.');
+        }
+        if (current !== revision) return;
+        if (!append) {
+          hovered = null;
+          focused = null;
+          highlight();
+          cards.replaceChildren(...nextCards.children);
+          viewport = undefined;
+          label.textContent = nl.explore.results;
+          count.textContent = nextCount.textContent;
+          empty.hidden = true;
+          retry.hidden = true;
+          explorer.dataset.filter = next.dataset.filter;
+          for (const link of controls.querySelectorAll<HTMLAnchorElement>('a[data-filter]')) {
+            if (link.dataset.filter === next.dataset.filter) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          }
+          map.dataset.filter = next.dataset.filter;
+          map.dataset.bounds = nextSelection.dataset.bounds;
+          map.dispatchEvent(new Event('placefilterchange'));
+          if (window.location.pathname !== new URL(url).pathname) history.pushState(null, '', url);
+          previous.hidden = nextPrevious.hidden;
+          if (nextPrevious.hasAttribute('href')) previous.href = nextPrevious.href;
+          else previous.removeAttribute('href');
+        } else {
+          const firstNewLink = nextCards.querySelector<HTMLAnchorElement>('h3 a');
+          cards.append(...nextCards.children);
+          if (focusNew) firstNewLink?.focus();
+        }
+        more.hidden = nextMore.hidden;
+        if (nextMore.hasAttribute('href')) more.href = nextMore.href;
+        else more.removeAttribute('href');
+        status.textContent = '';
+        autoLoad = true;
+      } catch (error) {
+        if (current !== revision) return;
+        status.textContent = nl.explore.loadError;
+        autoLoad = false;
+        console.error('Could not load places:', error);
+      } finally {
+        if (current === revision) {
+          loading = false;
+          if (autoLoad && !more.hidden) observer?.observe(more);
+        }
+      }
+    };
+
+    const nodeCache = new Map<string, Promise<SpatialNode>>();
+    const cardCache = new Map<number, Promise<Map<string, HTMLElement>>>();
+    const getNode = (key: string) => {
+      let request = nodeCache.get(key);
+      if (!request) {
+        const suffix = import.meta.env.DEV ? '.json/' : '.json';
+        request = fetch(`/explore-data/nl/${key}${suffix}`).then((response) => {
+          if (!response.ok) throw new Error(`Explore index ${key}: HTTP ${response.status}`);
+          return response.json() as Promise<SpatialNode>;
+        }).catch((error: unknown) => {
+          if (nodeCache.get(key) === request) nodeCache.delete(key);
+          throw error;
+        });
+        nodeCache.set(key, request);
+        if (nodeCache.size > 128) {
+          const oldest = nodeCache.keys().next().value;
+          if (oldest) nodeCache.delete(oldest);
+        }
+      } else {
+        nodeCache.delete(key);
+        nodeCache.set(key, request);
+      }
+      return request;
+    };
+    const getCardPage = (page: number) => {
+      let request = cardCache.get(page);
+      if (!request) {
+        request = fetch(exploreUrl('all', page)).then(async (response) => {
+          if (!response.ok) throw new Error(`Place cards page ${page}: HTTP ${response.status}`);
+          const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const entries = new Map<string, HTMLElement>();
+          for (const card of parsed.querySelectorAll<HTMLElement>('.map-explore-results .card[data-place-url]')) {
+            if (card.dataset.placeUrl) entries.set(card.dataset.placeUrl, card);
+          }
+          if (!entries.size) throw new Error(`Place cards page ${page} is empty.`);
+          return entries;
+        }).catch((error: unknown) => {
+          if (cardCache.get(page) === request) cardCache.delete(page);
+          throw error;
+        });
+        cardCache.set(page, request);
+        if (cardCache.size > 32) {
+          const oldest = cardCache.keys().next().value;
+          if (oldest !== undefined) cardCache.delete(oldest);
+        }
+      } else {
+        cardCache.delete(page);
+        cardCache.set(page, request);
+      }
+      return request;
+    };
+    const getCards = async (places: SpatialPlace[]) => {
+      const pages = new Map(await Promise.all(
+        [...new Set(places.map((place) => place.page))].map(async (page) => [page, await getCardPage(page)] as const),
+      ));
+      return places.map((place) => {
+        const card = pages.get(place.page)?.get(place.url);
+        if (!card) throw new Error(`Missing card for ${place.url}.`);
+        return card.cloneNode(true);
+      });
+    };
+    const loadVisible = async (append: boolean, focusNew = false) => {
+      if (!viewport) return;
+      const filter = explorer.dataset.filter;
+      if (!filter || !isExploreFilter(filter)) {
+        console.error('Map filter is invalid.');
+        status.textContent = nl.explore.viewportError;
+        return;
+      }
+      const selectedFilter = filter;
+      const current = ++revision;
+      loading = true;
+      observer?.unobserve(more);
+      const offset = append ? cards.children.length : 0;
+      if (!append) {
+        hovered = null;
+        focused = null;
+        highlight();
+        cards.replaceChildren();
+        count.textContent = '';
+      }
+      label.textContent = nl.explore.visibleResults;
+      empty.hidden = true;
+      previous.hidden = true;
+      more.hidden = true;
+      retry.hidden = true;
+      status.textContent = nl.explore.loading;
+      try {
+        const result = await queryExploreIndex(getNode, viewport, selectedFilter, offset, EXPLORE_PAGE_SIZE);
+        const nextCards = await getCards(result.places);
+        if (current !== revision) return;
+        cards.append(...nextCards);
+        if (focusNew) cards.children.item(offset)?.querySelector<HTMLAnchorElement>('h3 a')?.focus();
+        count.textContent = String(result.total);
+        empty.hidden = result.total > 0;
+        more.hidden = offset + result.places.length >= result.total;
+        if (!more.hidden) more.href = exploreUrl(selectedFilter, 2);
+        status.textContent = '';
+        autoLoad = true;
+      } catch (error) {
+        if (current !== revision) return;
+        status.textContent = nl.explore.viewportError;
+        retry.hidden = false;
+        autoLoad = false;
+        console.error('Could not load places in the map viewport:', error);
+      } finally {
+        if (current === revision) {
+          loading = false;
+          if (autoLoad && !more.hidden) observer?.observe(more);
+        }
+      }
+    };
+
+    controls.addEventListener('click', (event) => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-filter]') : null;
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      void load(link.href, false);
+    });
+    more.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!loading) {
+        if (viewport) void loadVisible(true, true);
+        else void load(more.href, true, true);
+      }
+    });
+    map.addEventListener('placeviewportchange', (event) => {
+      if (!(event instanceof CustomEvent) || !Array.isArray(event.detail) || event.detail.length !== 4
+        || !event.detail.every((value: unknown) => typeof value === 'number' && Number.isFinite(value))) {
+        console.error('Map viewport is invalid.');
+        return;
+      }
+      viewport = [event.detail[0], event.detail[1], event.detail[2], event.detail[3]];
+      void loadVisible(false);
+    });
+    retry.addEventListener('click', () => { void loadVisible(cards.children.length > 0); });
+    more.addEventListener('blur', () => {
+      if (autoLoad && !more.hidden) {
+        observer?.unobserve(more);
+        observer?.observe(more);
+      }
+    });
+    window.addEventListener('popstate', () => window.location.reload());
+    if (!more.hidden) observer?.observe(more);
+  }
+</script>

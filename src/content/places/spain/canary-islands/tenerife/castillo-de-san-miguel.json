@@ -1,0 +1,10 @@
+{
+  "latitude": 28.3731838,
+  "longitude": -16.7661784,
+  "destinationId": "tenerife",
+  "type": "landmark",
+  "mapIcon": "castle",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_6201.HEIC.jpg" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "latitude": 39.5179708,
+  "longitude": 3.3143212,
+  "destinationId": "mallorca",
+  "type": "accommodation",
+  "mapIcon": "lodging",
+  "photos": [
+    {
+      "id": "cover",
+      "url": "https://img.vakantievibes.be/IMG_8423.HEIC.jpg"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_8492.HEIC.jpg"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_7941.HEIC.jpg"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://img.vakantievibes.be/IMG_7914.HEIC.jpg"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://img.vakantievibes.be/IMG_8567.HEIC.jpg"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://img.vakantievibes.be/IMG_8193.HEIC.jpg"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://img.vakantievibes.be/IMG_7918.HEIC.jpg"
+    }
+  ]
+}

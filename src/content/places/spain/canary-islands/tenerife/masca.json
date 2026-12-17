@@ -1,0 +1,12 @@
+{
+  "latitude": 28.305304,
+  "longitude": -16.839962,
+  "destinationId": "tenerife",
+  "type": "village",
+  "mapIcon": "town",
+  "photos": [
+    { "id": "village", "url": "https://img.vakantievibes.be/IMG_6289.HEIC.jpg" },
+    { "id": "masca-2", "url": "https://img.vakantievibes.be/IMG_6257.HEIC.jpg" },
+    { "id": "masca-3", "url": "https://img.vakantievibes.be/IMG_6301.HEIC.jpg" }
+  ]
+}

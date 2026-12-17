@@ -1,0 +1,12 @@
+{
+  "latitude": 50.584722,
+  "longitude": 3.887222,
+  "destinationId": "belgium",
+  "type": "zoo",
+  "mapIcon": "zoo",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/01.jpg" },
+    { "id": "polar-bears", "url": "https://img.vakantievibes.be/IMG_8884.HEIC.jpg" },
+    { "id": "middle-kingdom", "url": "https://img.vakantievibes.be/IMG_8989.HEIC.jpg" }
+  ]
+}

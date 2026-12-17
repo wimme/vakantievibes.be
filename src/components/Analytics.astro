@@ -1,0 +1,23 @@
+---
+import { nl } from '../i18n/nl';
+---
+
+<div class="analytics-settings" data-analytics-settings hidden>
+  <button type="button" data-analytics-toggle></button>
+  <p role="status" data-analytics-status></p>
+</div>
+<noscript><p>{nl.analytics.noScript}</p></noscript>
+
+<script>
+  import { nl } from '../i18n/nl';
+  import { initializeAnalytics } from '../lib/analytics';
+
+  initializeAnalytics({
+    window,
+    document,
+    production: import.meta.env.PROD,
+    trackerUrl: import.meta.env.PUBLIC_MATOMO_URL,
+    siteId: Number(import.meta.env.PUBLIC_MATOMO_SITE_ID),
+    labels: nl.analytics,
+  });
+</script>

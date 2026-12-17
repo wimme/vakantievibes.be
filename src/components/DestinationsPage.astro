@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import DestinationCards from './DestinationCards.astro';
+import type { getDestinations } from '../lib/content';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  countries: Awaited<ReturnType<typeof getDestinations>>;
+}
+
+const { countries } = Astro.props;
+---
+
+<Base title={nl.destination.title} description={nl.destination.description} solidHeader>
+  <Breadcrumbs ancestors={[{ label: nl.navigation.home, href: '/' }]} current={nl.destination.title} />
+  <section class="shell destinations-index">
+    <h1>{nl.destination.title}</h1>
+    <p>{nl.destination.description}</p>
+    <h2>{nl.destination.countriesHeading}</h2>
+    <DestinationCards destinations={countries} />
+  </section>
+</Base>

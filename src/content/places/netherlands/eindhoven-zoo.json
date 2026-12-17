@@ -1,0 +1,11 @@
+{
+  "latitude": 51.45322,
+  "longitude": 5.581952,
+  "destinationId": "netherlands",
+  "type": "zoo",
+  "mapIcon": "zoo",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_0111.HEIC.jpg" },
+    { "id": "zoo", "url": "https://img.vakantievibes.be/IMG_0106.HEIC.jpg" }
+  ]
+}

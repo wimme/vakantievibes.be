@@ -1,0 +1,41 @@
+{
+  "latitude": 28.0913712,
+  "longitude": -16.7342724,
+  "destinationId": "tenerife",
+  "type": "accommodation",
+  "mapIcon": "lodging",
+  "photos": [
+    {
+      "id": "cover",
+      "url": "https://img.vakantievibes.be/IMG_5561.HEIC.jpg"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_5558.HEIC.jpg"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_5562.HEIC.jpg"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://img.vakantievibes.be/IMG_5563.HEIC.jpg"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://img.vakantievibes.be/IMG_5715.HEIC.jpg"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://img.vakantievibes.be/IMG_5768.HEIC.jpg"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://img.vakantievibes.be/IMG_5863.HEIC.jpg"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://img.vakantievibes.be/IMG_5963.HEIC.jpg"
+    }
+  ]
+}

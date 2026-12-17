@@ -1,0 +1,29 @@
+{
+  "latitude": 44.202016,
+  "longitude": 4.72856,
+  "destinationId": "france",
+  "type": "village",
+  "mapIcon": "castle",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_2341.JPG"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_1969.JPG"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://img.vakantievibes.be/IMG_2006.JPG"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://img.vakantievibes.be/IMG_2054.JPG"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://img.vakantievibes.be/IMG_2022.JPG"
+    }
+  ]
+}

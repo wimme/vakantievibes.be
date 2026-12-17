@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { nl } from '../i18n/nl';
+import { searchUrl } from '../lib/urls';
+---
+
+<Base title={nl.search.title} description={nl.search.description} solidHeader>
+  <Breadcrumbs ancestors={[{ label: nl.navigation.home, href: '/' }]} current={nl.navigation.search} />
+  <section class="shell search-page">
+    <h1>{nl.search.title}</h1>
+    <form class="search-form" role="search" action={searchUrl()} method="get">
+      <label for="search-query">{nl.search.label}</label>
+      <div class="search-controls">
+        <input id="search-query" name="q" type="search" placeholder={nl.search.placeholder} autocomplete="off" />
+        <button class="button" type="submit">{nl.search.submit}</button>
+      </div>
+    </form>
+    <noscript><p>{nl.search.noScript}</p></noscript>
+    <p data-search-status role="status">{nl.search.prompt}</p>
+    <ol class="search-results" data-search-results></ol>
+    <button class="button button-outline" type="button" data-search-more hidden>{nl.search.more}</button>
+    <button class="button button-outline" type="button" data-search-retry hidden>{nl.search.retry}</button>
+  </section>
+</Base>
+
+<script>
+  import { nl } from '../i18n/nl';
+  import { SEARCH_DOCUMENTS_PER_CHUNK, searchIndex, searchTokens, type SearchDocument, type SearchManifest, type SearchTerms } from '../lib/search';
+
+  const form = document.querySelector<HTMLFormElement>('.search-form');
+  const input = document.querySelector<HTMLInputElement>('#search-query');
+  const status = document.querySelector<HTMLElement>('[data-search-status]');
+  const results = document.querySelector<HTMLOListElement>('[data-search-results]');
+  const more = document.querySelector<HTMLButtonElement>('[data-search-more]');
+  const retry = document.querySelector<HTMLButtonElement>('[data-search-retry]');
+
+  if (!form || !input || !status || !results || !more || !retry) {
+    console.error('Search controls are incomplete.');
+  } else {
+    const fetchJson = async <T,>(path: string): Promise<T> => {
+      const suffix = import.meta.env.DEV ? '.json/' : '.json';
+      const response = await fetch(`/search-data/nl/${path}${suffix}`);
+      if (!response.ok) throw new Error(`Search data ${path}: HTTP ${response.status}`);
+      return response.json() as Promise<T>;
+    };
+    let manifestRequest: Promise<SearchManifest> | undefined;
+    const getManifest = () => {
+      manifestRequest ??= fetchJson<SearchManifest>('manifest').catch((error: unknown) => {
+        manifestRequest = undefined;
+        throw error;
+      });
+      return manifestRequest;
+    };
+    const termCache = new Map<string, Promise<SearchTerms>>();
+    const documentCache = new Map<string, Promise<SearchDocument[]>>();
+    const getChunk = <T,>(cache: Map<string, Promise<T>>, path: string) => {
+      let request = cache.get(path);
+      if (!request) {
+        request = fetchJson<T>(path).catch((error: unknown) => {
+          if (cache.get(path) === request) cache.delete(path);
+          throw error;
+        });
+        cache.set(path, request);
+        if (cache.size > 32) {
+          const oldest = cache.keys().next().value;
+          if (oldest) cache.delete(oldest);
+        }
+      } else {
+        cache.delete(path);
+        cache.set(path, request);
+      }
+      return request;
+    };
+    let hits: number[] = [];
+    let activeManifest: SearchManifest | undefined;
+    let shown = 0;
+    let revision = 0;
+    let timer: number | undefined;
+
+    const showError = (error: unknown, current: number) => {
+      if (current !== revision) return;
+      status.textContent = nl.search.error;
+      more.hidden = true;
+      retry.hidden = false;
+      console.error('Search failed:', error);
+    };
+    const loadMore = async (current: number, focusNew = false) => {
+      more.disabled = true;
+      retry.hidden = true;
+      status.textContent = nl.search.loading;
+      try {
+        const manifest = activeManifest;
+        if (!manifest) throw new Error('Search manifest is missing.');
+        const batchIds = hits.slice(shown, shown + 12);
+        const chunks = new Map(await Promise.all(
+          [...new Set(batchIds.map((id) => Math.floor(id / SEARCH_DOCUMENTS_PER_CHUNK)))].map(async (chunk) =>
+            [chunk, await getChunk(documentCache, `${manifest.version}/documents/${chunk}`)] as const),
+        ));
+        if (current !== revision) return;
+        const items = batchIds.map((id) => {
+          const document = chunks.get(Math.floor(id / SEARCH_DOCUMENTS_PER_CHUNK))?.[id % SEARCH_DOCUMENTS_PER_CHUNK];
+          if (!document) throw new Error(`Search result ${id} is missing.`);
+          const target = new URL(document.url, window.location.origin);
+          if (target.origin !== window.location.origin || !document.title) {
+            throw new Error('Search result has an invalid URL or title.');
+          }
+          const item = window.document.createElement('li');
+          item.className = 'search-result';
+          const kind = window.document.createElement('span');
+          kind.className = 'search-result-kind';
+          kind.textContent = document.kind;
+          item.append(kind);
+          const heading = window.document.createElement('h2');
+          const link = window.document.createElement('a');
+          link.href = target.href;
+          link.textContent = document.title;
+          heading.append(link);
+          item.append(heading);
+          if (document.description) {
+            const excerpt = window.document.createElement('p');
+            excerpt.textContent = document.description;
+            item.append(excerpt);
+          }
+          return item;
+        });
+        results.append(...items);
+        if (focusNew) items[0]?.querySelector<HTMLAnchorElement>('a')?.focus();
+        shown += batchIds.length;
+        status.textContent = nl.search.count(hits.length);
+        more.hidden = shown >= hits.length;
+      } catch (error) {
+        showError(error, current);
+      } finally {
+        if (current === revision) more.disabled = false;
+      }
+    };
+    const schedule = (query: string, immediate = false) => {
+      const current = ++revision;
+      window.clearTimeout(timer);
+      hits = [];
+      activeManifest = undefined;
+      shown = 0;
+      results.replaceChildren();
+      more.hidden = true;
+      more.disabled = false;
+      retry.hidden = true;
+      const url = new URL(window.location.href);
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+      if (!query) {
+        status.textContent = nl.search.prompt;
+        return;
+      }
+      if (searchTokens(query).join('').length < 2) {
+        status.textContent = nl.search.short;
+        return;
+      }
+      status.textContent = nl.search.loading;
+      timer = window.setTimeout(async () => {
+        try {
+          const manifest = await getManifest();
+          const found = await searchIndex(query, manifest, (prefix) =>
+            getChunk(termCache, `${manifest.version}/terms/${prefix}`));
+          if (current !== revision) return;
+          activeManifest = manifest;
+          hits = found;
+          if (hits.length) await loadMore(current);
+          else status.textContent = nl.search.empty;
+        } catch (error) {
+          showError(error, current);
+        }
+      }, immediate ? 0 : 250);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      schedule(input.value.trim(), true);
+    });
+    input.addEventListener('input', () => schedule(input.value.trim()));
+    more.addEventListener('click', () => { void loadMore(revision, true); });
+    retry.addEventListener('click', () => schedule(input.value.trim(), true));
+    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (input.value.trim()) schedule(input.value.trim(), true);
+  }
+</script>

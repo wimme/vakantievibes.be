@@ -1,0 +1,17 @@
+{
+  "latitude": 28.027116,
+  "longitude": -16.548951,
+  "destinationId": "tenerife",
+  "type": "nature",
+  "mapIcon": "mountain",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_1240.JPG"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://img.vakantievibes.be/IMG_20191216_132618%20-%20Edit.jpg"
+    }
+  ]
+}

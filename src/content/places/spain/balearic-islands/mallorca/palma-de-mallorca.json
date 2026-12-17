@@ -1,0 +1,13 @@
+{
+  "latitude": 39.566667,
+  "longitude": 2.65,
+  "destinationId": "mallorca",
+  "type": "city",
+  "mapIcon": "city",
+  "photos": [
+    {
+      "id": "photo-1",
+      "url": "https://img.vakantievibes.be/IMG_3026.edit.jpg"
+    }
+  ]
+}

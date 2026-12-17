@@ -1,0 +1,27 @@
+---
+import type { getDestinations } from '../lib/content';
+import { cardImageSizes, proxyImageSrcset, proxyImageUrl } from '../lib/images';
+import { destinationUrl } from '../lib/urls';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  destinations: Awaited<ReturnType<typeof getDestinations>>;
+  showKind?: boolean;
+  imageSizes?: string;
+}
+
+const { destinations, showKind = false, imageSizes = cardImageSizes } = Astro.props;
+---
+
+<div class="cards">
+  {destinations.map(({ destination, text }) => (
+    <article class="card">
+      <a class="card-image" href={destinationUrl(text.data.path)}>
+        <img src={proxyImageUrl(destination.data.image, 600)} srcset={proxyImageSrcset(destination.data.image)} sizes={imageSizes} alt={text.data.imageAlt} width="800" height="600" loading="lazy" />
+      </a>
+      {showKind && <p class="card-meta">{nl.home.destinationKind}</p>}
+      <h3><a href={destinationUrl(text.data.path)}>{text.data.title}</a></h3>
+      <p>{text.data.description}</p>
+    </article>
+  ))}
+</div>

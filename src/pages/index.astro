@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PlaceCards from '../components/PlaceCards.astro';
+import DestinationCards from '../components/DestinationCards.astro';
+import PlaceMap from '../components/PlaceMap.astro';
+import GuideCards from '../components/GuideCards.astro';
+import { getHome } from '../lib/content';
+import { proxyImageSrcset, proxyImageUrl } from '../lib/images';
+import { nl } from '../i18n/nl';
+import { destinationUrl, guidesUrl, mapUrl } from '../lib/urls';
+import '../styles/home.css';
+
+const { settings, places, featuredPlaces, featuredDestination, featuredDestinations, featuredGuides } = await getHome('nl');
+const homeCardImageSizes = '(max-width: 360px) calc(100vw - 40px), (max-width: 700px) calc(50vw - 29px), (max-width: 1240px) calc(33.3333vw - 48px), 366px';
+---
+
+<Base title={nl.home.title} description={nl.home.description}>
+  <div class="home-design">
+  <section class="home-hero">
+    <img class="hero-image" src={proxyImageUrl(settings.heroImage, 1200)} srcset={proxyImageSrcset(settings.heroImage)} sizes="100vw" alt={settings.heroAlt} width="1600" height="1000" fetchpriority="high" />
+    <div class="shell home-hero-content">
+      <span class="eyebrow">{nl.home.eyebrow}</span>
+      <h1>{nl.home.heading}</h1>
+      <p>{nl.home.intro}</p>
+      <a class="button button-light" href={mapUrl()}>{nl.home.discover} <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="home-hero-caption"><small>{settings.heroRegion}</small><br />{settings.heroCaption}</p>
+  </section>
+  <div class="shell home-content">
+    {places.length > 0 && (
+      <section class="map-feature" aria-labelledby="home-map-heading">
+        <div>
+          <span class="eyebrow">{nl.home.mapEyebrow}</span>
+          <h2 id="home-map-heading">{nl.home.mapHeading}</h2>
+          <p>{nl.home.mapIntro}</p>
+          <a class="button button-outline" href={mapUrl()}>{nl.home.mapLink} <span aria-hidden="true">→</span></a>
+        </div>
+        <PlaceMap places={places} label={nl.home.mapLabel} />
+      </section>
+    )}
+    {featuredDestination && (
+      <section class="destination-feature">
+        <img src={proxyImageUrl(featuredDestination.destination.data.image, 800)} srcset={proxyImageSrcset(featuredDestination.destination.data.image)} sizes="(max-width: 700px) calc(100vw - 40px), 580px" alt={featuredDestination.text.data.imageAlt} width="800" height="600" loading="lazy" />
+        <div>
+          <span class="eyebrow">{featuredDestination.text.data.eyebrow}</span>
+          <h2>{featuredDestination.text.data.title}</h2>
+          <p>{featuredDestination.text.data.description}</p>
+          <a class="button button-outline" href={destinationUrl(featuredDestination.text.data.path)}>{nl.home.destinationLink(featuredDestination.text.data.title)} <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    )}
+  </div>
+  <section id="places" class="home-inspiration" aria-labelledby="home-inspiration-heading">
+    <div class="shell">
+      <div class="home-inspiration-heading">
+        <div>
+          <span class="eyebrow">{nl.home.inspirationEyebrow}</span>
+          <h2 id="home-inspiration-heading">{nl.home.inspirationHeading}</h2>
+          <p>{nl.home.inspirationIntro}</p>
+        </div>
+        <a class="button button-outline" href={guidesUrl()}>{nl.home.guidesLink} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-inspiration-cards">
+        <PlaceCards places={featuredPlaces} showKind imageSizes={homeCardImageSizes} />
+        <DestinationCards destinations={featuredDestinations} showKind imageSizes={homeCardImageSizes} />
+        <GuideCards guides={featuredGuides} imageSizes={homeCardImageSizes} />
+      </div>
+    </div>
+  </section>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+{
+  "latitude": 51.807941,
+  "longitude": 4.763303,
+  "destinationId": "netherlands",
+  "type": "nature",
+  "mapIcon": "tree",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_20190501_140654.JPG" }
+  ]
+}

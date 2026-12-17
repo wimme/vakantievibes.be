@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import PlaceCards from './PlaceCards.astro';
+import DestinationCards from './DestinationCards.astro';
+import PlaceMap from './PlaceMap.astro';
+import GuideCards from './GuideCards.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import BookingSidebar from './BookingSidebar.astro';
+import Base from '../layouts/Base.astro';
+import { getTravelInfo, type getDestinations, type getGuides, type getPlaces } from '../lib/content';
+import { proxyImageSrcset, proxyImageUrl } from '../lib/images';
+import { destinationUrl, destinationsUrl } from '../lib/urls';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getDestinations>>[number];
+  ancestors: Awaited<ReturnType<typeof getDestinations>>;
+  children: Awaited<ReturnType<typeof getDestinations>>;
+  places: Awaited<ReturnType<typeof getPlaces>>;
+  guides: Awaited<ReturnType<typeof getGuides>>;
+}
+
+const { entry, ancestors, children, places, guides } = Astro.props;
+const { destination, text } = entry;
+const { Content } = await render(text);
+const travelInfo = await getTravelInfo(text.data.travelInfo, text.data.locale);
+const islandGroup = destination.data.type === 'island-group';
+const island = destination.data.type === 'island' || islandGroup;
+---
+
+<Base title={text.data.title} description={text.data.description}>
+  <div class="destination-hero">
+    <img src={proxyImageUrl(destination.data.image, 1200)} srcset={proxyImageSrcset(destination.data.image)} sizes="100vw" alt={text.data.imageAlt} width="1400" height="900" fetchpriority="high" />
+    <div class="shell destination-hero-content">
+      <span class="eyebrow">{text.data.eyebrow}</span>
+      <h1>{text.data.title}</h1>
+      <p>{text.data.description}</p>
+    </div>
+  </div>
+  <Breadcrumbs ancestors={[
+    { label: nl.navigation.home, href: '/' },
+    { label: nl.navigation.destinations, href: destinationsUrl() },
+    ...ancestors.map(({ text }) => ({ label: text.data.title, href: destinationUrl(text.data.path) })),
+  ]} current={text.data.title} />
+  <section class:list={['shell', 'destination-intro', { 'content-layout': travelInfo }]}>
+    <div class="prose"><Content /></div>
+    {travelInfo && <aside class="page-sidebar"><BookingSidebar info={travelInfo} /></aside>}
+  </section>
+  {children.length > 0 && (
+    <section class="shell places destination-children">
+      <h2>{nl.destination.childrenHeading}</h2>
+      <DestinationCards destinations={children} />
+    </section>
+  )}
+  {guides.length > 0 && (
+    <section class="shell places destination-guides">
+      <h2>{nl.guides.destination}</h2>
+      <GuideCards guides={guides} />
+    </section>
+  )}
+  {places.length > 0 && (
+    <section class="shell destination-map" aria-labelledby="destination-map-heading">
+      <h2 id="destination-map-heading">{nl.destination.mapHeading(text.data.title, islandGroup)}</h2>
+      <PlaceMap places={places} scope={`destination-${destination.id}`} label={nl.destination.mapLabel(text.data.title, island, islandGroup)} />
+    </section>
+  )}
+  <section class="shell places destination-places">
+    <span class="eyebrow">{nl.destination.placesEyebrow}</span>
+    <h2>{nl.destination.placesHeading(text.data.title, island, islandGroup)}</h2>
+    <PlaceCards places={places} />
+  </section>
+</Base>

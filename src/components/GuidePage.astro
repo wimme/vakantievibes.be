@@ -1,0 +1,86 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PlaceCards from './PlaceCards.astro';
+import BookingSidebar from './BookingSidebar.astro';
+import { getTravelInfo, type getDestinations, type getGuides, type getPlaces } from '../lib/content';
+import { proxyImageSrcset, proxyImageUrl } from '../lib/images';
+import { destinationUrl, destinationsUrl, guidesUrl } from '../lib/urls';
+import { nl } from '../i18n/nl';
+import PlaceMap from './PlaceMap.astro';
+import { guideMapScope, resolveGuideGroups } from '../lib/guide-groups';
+
+interface Props {
+  guide: Awaited<ReturnType<typeof getGuides>>[number];
+  destinations: Awaited<ReturnType<typeof getDestinations>>;
+  places: Awaited<ReturnType<typeof getPlaces>>;
+}
+
+const { guide, destinations, places } = Astro.props;
+const { Content } = await render(guide);
+const travelInfo = await getTravelInfo(guide.data.travelInfo, guide.data.locale);
+const hasAffiliateLinks = Boolean(guide.body?.includes('rel="nofollow"'));
+const groups = resolveGuideGroups(guide, places);
+const collection = guide.data.kind === 'collection';
+const accommodationCollection = collection && groups.every(({ entries }) =>
+  entries.every(({ place }) => place.data.type === 'accommodation'),
+);
+---
+
+<Base title={guide.data.title} description={guide.data.description}>
+  <div class="destination-hero">
+    {guide.data.image && guide.data.imageAlt && (
+      <img src={proxyImageUrl(guide.data.image, 1200)} srcset={proxyImageSrcset(guide.data.image)} sizes="100vw" alt={guide.data.imageAlt} width="1400" height="900" fetchpriority="high" />
+    )}
+    <div class="shell destination-hero-content">
+      <span class="eyebrow">{collection ? nl.guides.collection : nl.guides.title}</span>
+      <h1>{guide.data.title}</h1>
+      <p>{guide.data.description}</p>
+      <time datetime={guide.data.date}>{guide.data.date}</time>
+    </div>
+  </div>
+  <Breadcrumbs ancestors={[
+    { label: nl.navigation.home, href: '/' },
+    ...(destinations.length > 0
+      ? [
+          { label: nl.navigation.destinations, href: destinationsUrl() },
+          ...destinations.map(({ text }) => ({ label: text.data.title, href: destinationUrl(text.data.path) })),
+        ]
+      : [{ label: nl.guides.title, href: guidesUrl() }]),
+  ]} current={guide.data.title} />
+  <article class="shell guide-article">
+    <div class:list={[{ 'content-layout': travelInfo }]}>
+      <div class:list={['prose', 'guide-prose', { 'guide-prose-centered': !travelInfo }]}>
+        {hasAffiliateLinks && <p class="guide-notice">{nl.guides.affiliate}</p>}
+        <Content />
+        {collection && (
+          <div class="collection-groups">
+            <nav class="collection-navigation" aria-label={nl.guides.collectionNavigation}>
+              {groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+            </nav>
+            <section class="collection-map" aria-labelledby="collection-map-heading">
+              <h2 id="collection-map-heading">{nl.guides.collectionMap}</h2>
+              <PlaceMap places={groups.flatMap((group) => group.entries)} scope={guideMapScope(guide)} label={nl.guides.collectionMap} />
+            </section>
+            {groups.map((group) => (
+              <section class="collection-group" id={group.id}>
+                {group.anchor && <span id={group.anchor}></span>}
+                <h2>{group.title}</h2>
+                {group.description && <p>{group.description}</p>}
+                <PlaceCards places={group.entries} anchors={group.anchors} imageSizes="120px" />
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+      {travelInfo && <aside class="page-sidebar"><BookingSidebar info={travelInfo} showAccommodationCollection={!accommodationCollection} /></aside>}
+    </div>
+    {!collection && places.length > 0 && (
+      <section class="guide-related">
+        <h2>{nl.guides.related}</h2>
+        <PlaceCards places={places} />
+      </section>
+    )}
+  </article>
+</Base>

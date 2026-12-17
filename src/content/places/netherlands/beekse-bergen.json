@@ -1,0 +1,12 @@
+{
+  "latitude": 51.52349,
+  "longitude": 5.116984,
+  "destinationId": "netherlands",
+  "type": "zoo",
+  "mapIcon": "zoo",
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_9885.HEIC.jpg" },
+    { "id": "elephants", "url": "https://img.vakantievibes.be/IMG_9959.HEIC.jpg" },
+    { "id": "lake-resort", "url": "https://img.vakantievibes.be/IMG_1312.HEIC.jpg" }
+  ]
+}

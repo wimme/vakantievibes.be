@@ -1,0 +1,26 @@
+{
+  "accommodationCollectionId": "spanje/balearen/mallorca/verblijftips",
+  "groups": [
+    {
+      "title": "Pakketreizen",
+      "links": [
+        { "title": "TUI", "href": "https://www.tui.be/nl/reizen/spanje/mallorca-pmi", "affiliate": false },
+        { "title": "Sunweb", "href": "https://www.sunweb.be/nl/vakantie/spanje/mallorca", "affiliate": false },
+        { "title": "Corendon", "href": "https://www.corendon.be/spanje/balearen/mallorca", "affiliate": false }
+      ]
+    },
+    {
+      "title": "Vluchten",
+      "links": [
+        { "title": "TUI fly", "href": "https://tc.tradetracker.net/?c=19678&m=12&a=471594&r=&u=%2Fnl%2Fvliegtickets%2Fspanje%2Fpalma-de-mallorca", "affiliate": true },
+        { "title": "Transavia", "href": "https://click.transavia.com/tickets/?tt=27948_12_471594_&r=%2Fbestemmingen%2Fnl-be%2Fspanje%2Fmallorca", "affiliate": true }
+      ]
+    },
+    {
+      "title": "Huurauto",
+      "links": [
+        { "title": "Sunnycars", "href": "https://huureenauto.sunnycars.be/c?c=21133&m=12&a=471594&r=&u=%2Fauto-huren%2Fmallorca%2F", "affiliate": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import GuideCards from './GuideCards.astro';
+import type { getGuides } from '../lib/content';
+import { nl } from '../i18n/nl';
+
+interface Props {
+  guides: Awaited<ReturnType<typeof getGuides>>;
+}
+
+const { guides } = Astro.props;
+---
+
+<Base title={nl.guides.title} description={nl.guides.description} solidHeader>
+  <Breadcrumbs ancestors={[{ label: nl.navigation.home, href: '/' }]} current={nl.guides.title} />
+  <section class="shell guides-index">
+    <h1>{nl.guides.title}</h1>
+    <p>{nl.guides.description}</p>
+    <GuideCards guides={guides} />
+  </section>
+</Base>
