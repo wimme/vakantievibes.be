@@ -65,6 +65,12 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Checkout smoke checks
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Download artifact
         uses: actions/download-artifact@v4.1.8
         with:
@@ -81,3 +87,5 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: website/
+      - name: Check deployed website
+        run: node scripts/check-deployment.mjs website/

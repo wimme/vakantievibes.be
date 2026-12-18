@@ -1,29 +1,33 @@
 <IfModule mod_headers.c>
   # Apply some more security.
-  Header set Strict-Transport-Security: "max-age=31536000; includeSubDomains; preload"
-  Header set Content-Security-Policy: "default-src 'none'; script-src api.mapbox.com analytics.wimme.net 'self' 'unsafe-inline' 'unsafe-eval'; connect-src *.tiles.mapbox.com api.mapbox.com events.mapbox.com analytics.wimme.net 'self'; img-src *.vakantievibes.be *.tradetracker.net *.tui.be *.sunweb.be *.corendon.be *.wizaly.com data: blob: 'self'; style-src fonts.googleapis.com api.mapbox.com 'self' 'unsafe-inline'; object-src 'self'; media-src 'self'; font-src fonts.gstatic.com data: 'self'; frame-src www.alltrails.com 'self'; worker-src blob:"
+  Header onsuccess unset Strict-Transport-Security
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header onsuccess unset X-Content-Type-Options
+  Header always set X-Content-Type-Options "nosniff"
+  Header onsuccess unset Referrer-Policy
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header onsuccess unset Content-Security-Policy
+  Header always set Content-Security-Policy "default-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src api.mapbox.com analytics.wimme.net 'self' 'unsafe-inline' 'unsafe-eval'; connect-src *.tiles.mapbox.com api.mapbox.com events.mapbox.com analytics.wimme.net 'self'; img-src *.vakantievibes.be *.tradetracker.net *.tui.be *.sunweb.be *.corendon.be *.wizaly.com data: blob: 'self'; style-src fonts.googleapis.com api.mapbox.com 'self' 'unsafe-inline'; object-src 'none'; media-src 'self'; font-src fonts.gstatic.com data: 'self'; frame-src www.alltrails.com 'self'; worker-src blob:"
 
   # Request client hints for image proxy.
   Header set Accept-CH: "Sec-CH-Viewport-Width, Sec-CH-Width, Sec-CH-DPR"
   Header set Permissions-Policy: "ch-viewport-width=(self \"https://img.vakantievibes.be\"), ch-width=(self \"https://img.vakantievibes.be\"), ch-dpr=(self \"https://img.vakantievibes.be\")"
+
+  <FilesMatch "\.(?:html?|json|xml|txt|css|js|svg|ico|webmanifest|woff2?|png|jpe?g|webp|avif|gif)$">
+    Header set Cache-Control "no-cache" "expr=%{REQUEST_URI} !~ m#^/system/#"
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/_astro/[^/]+\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9]+$# && (%{REQUEST_STATUS} == 200 || %{REQUEST_STATUS} == 304)"
+  </FilesMatch>
 </IfModule>
 
 # Don't show directory listings for URLs which map to a directory.
-Options -Indexes
+Options -Indexes -MultiViews
 
 # Set the default handler.
-DirectoryIndex index.php index.html
+DirectoryIndex index.html
 
-# Requires mod_expires to be enabled.
 <IfModule mod_expires.c>
-  # Enable expirations.
-  ExpiresActive On
-  # Cache all files for 2 weeks after access (A).
-  ExpiresDefault A1209600
-  <FilesMatch \.php$>
-    # Do not allow PHP scripts to be cached unless they explicitly send cache headers themselves.
-    ExpiresActive Off
-  </FilesMatch>
+  # Cache-Control above governs static files; the backend retains its own headers.
+  ExpiresActive Off
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -32,13 +36,10 @@ DirectoryIndex index.php index.html
   # Restricting access to directories
   RewriteRule "(^|/)\." - [F]
 
-  # Redirection to HTTPS:
-  RewriteCond %{HTTPS} off
-  RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-
-  # Redirection www to non-www:
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  # Redirect to the HTTPS canonical origin without reflecting the supplied host.
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^vakantievibes\.be$ [NC]
+  RewriteRule ^ https://vakantievibes.be%{REQUEST_URI} [R=301,L]
 
   # Custom 404
   ErrorDocument 404 /404.html

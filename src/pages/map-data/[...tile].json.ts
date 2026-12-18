@@ -17,9 +17,9 @@ export async function getStaticPaths() {
       entries.push(entry);
       scopes.set(scope, entries);
     }
-    for (const guide of guides.filter(({ data }) => data.locale === 'nl' && data.kind === 'collection')) {
-      scopes.set(guideMapScope(guide), resolveGuideGroups(guide, places).flatMap((group) => group.entries));
-    }
+  }
+  for (const guide of guides.filter(({ data }) => data.locale === 'nl' && data.kind === 'collection')) {
+    scopes.set(guideMapScope(guide), resolveGuideGroups(guide, places).flatMap((group) => group.entries));
   }
   return [...scopes].flatMap(([scope, entries]) =>
     [...createMapTiles(entries.map(mapPlace))].map(([key, tile]) => ({

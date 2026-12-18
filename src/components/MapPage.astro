@@ -135,6 +135,15 @@ const { filter, page, pages, total, results, types } = listing;
         }
         if (current !== revision) return;
         if (!append) {
+          const metadataSelector = 'title, link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[property^="article:"], meta[name^="twitter:"]';
+          const metadata = parsed.head.querySelectorAll(metadataSelector);
+          const schemas = parsed.querySelectorAll('script[type="application/ld+json"]');
+          if (!parsed.head.querySelector('title') || !parsed.head.querySelector('link[rel="canonical"]') || !schemas.length) {
+            throw new Error('Place list metadata is incomplete.');
+          }
+          document.head.querySelectorAll(metadataSelector).forEach((node) => node.remove());
+          document.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove());
+          document.head.append(...Array.from(metadata, (node) => node.cloneNode(true)), ...Array.from(schemas, (node) => node.cloneNode(true)));
           hovered = null;
           focused = null;
           highlight();

@@ -75,6 +75,38 @@ disable or restrict any legacy deployment workflow separately when preserving
 the Jekyll branch. GitHub Actions can execute workflow code from the selected
 branch, so protect the deployment credentials and branch as appropriate.
 
+After FTPS completes, `scripts/check-deployment.mjs` compares the live homepage,
+robots, sitemap, feed, search manifest and generated assets with the release
+artifact. It checks cache and security headers, permanent redirects, the custom 404 and the
+contact CAPTCHA proxy. Any failure marks the workflow as failed; it does not
+roll back the upload. These checks use GET only and do not send contact mail.
+Mail delivery, session handling and validation still need an end-to-end check
+on the target host. FTPS continues to update the live directory in place.
+To repeat the smoke checks against production with a local release artifact:
+
+```sh
+node scripts/check-deployment.mjs dist/
+```
+
+The generated Apache configuration requires static HTML and mutable data to
+be revalidated (`Cache-Control: no-cache`). Content-hashed assets under
+`/_astro/` use a one-year immutable cache instead. Backend responses under
+`/system/` retain their own cache headers. Verify `mod_headers`, `mod_rewrite`,
+the proxy modules and `SSLProxyEngine On` on the host. If certificate renewal
+uses webroot ACME challenges, the dot-path restriction also needs a host-specific
+exception for `/.well-known/acme-challenge/`. The host must also permit
+`Options -MultiViews`; content negotiation is disabled to keep Astro routes
+explicit, and directory indexes use only `index.html`.
+
+Security headers apply to successful responses, redirects and errors, with
+duplicate upstream values removed. They include HSTS, MIME-sniffing protection,
+an explicit referrer policy and a CSP restricting base URLs, form submissions
+and incoming frames to the same origin and disabling plugin objects. Existing
+Mapbox, Matomo and AllTrails allowances remain unchanged. HTTP and noncanonical
+hostnames redirect to the fixed `https://vakantievibes.be` origin rather than
+reflecting the supplied host. Configure the server's default virtual host to
+reject unrelated hostnames as an additional hosting-level safeguard.
+
 The Astro project contains its own configuration, Apache template and search
 engine verification files. Migration checks compare the migrated content with
 the snapshot in `test/fixtures/legacy-content.json`; they do not need the
@@ -105,6 +137,10 @@ dates or translations are invented. The 404 page has neither a canonical
 link nor structured data. Preview builds remain `noindex`; only release
 builds permit indexing. Run `node --test checks/seo-build.mjs` after a build
 to validate the generated metadata.
+
+Map filters preserve the loaded map while updating the canonical, social
+metadata and JSON-LD to match the selected URL. Loading additional result
+pages does not change the current URL or its metadata.
 
 ### Draft content
 
