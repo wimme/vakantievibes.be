@@ -1,7 +1,7 @@
 ---
 title: Disclaimer
-description: Conceptdisclaimer voor de ontwikkelversie van VakantieVibes.
-publication: draft
+description: Informatie over reisadvies, externe links, samenwerkingen en auteursrechten op VakantieVibes.
+publication: approved
 ---
 
 ## Contact

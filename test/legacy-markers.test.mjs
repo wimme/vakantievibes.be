@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,8 @@ function filesIn(directory, extension) {
 
 test('accounts for every legacy marker as a draft or an explicitly migrated place', () => {
   const migrations = readJson(join(content, 'legacy-marker-migrations.json'));
-  const draftFiles = filesIn(join(content, 'place-drafts'), '.json');
+  const draftFiles = globSync('place-drafts/**/*.json', { cwd: content })
+    .map((file) => join(content, file));
   const legacy = readJson(new URL('./fixtures/legacy-content.json', import.meta.url)).posts;
   const sourceMarkers = new Map();
   for (const [post, original] of Object.entries(legacy)) {

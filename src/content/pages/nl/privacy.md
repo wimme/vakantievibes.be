@@ -1,7 +1,7 @@
 ---
 title: Privacy
-description: Conceptinformatie over privacy in de ontwikkelversie van VakantieVibes.
-publication: draft
+description: Hoe VakantieVibes persoonsgegevens verwerkt en welke privacyrechten je hebt.
+publication: approved
 ---
 
 ## Contact

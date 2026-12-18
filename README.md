@@ -372,6 +372,7 @@ coordinate is not evidence that the imported advice is current or accurate.
 one-based marker index, original title and published pin ID for every marker.
 `src/content/place-drafts/` remains available for future incomplete imports,
 but none of the current coordinate-backed legacy markers remain there.
+This optional directory is absent from fresh checkouts when it is empty.
 Git content and the LAN preview are not private. A private draft editor and
 controlled publication workflow have not been implemented.
 

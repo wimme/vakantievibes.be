@@ -41,9 +41,10 @@ test('draft pages and their indexes are present only in draft-enabled builds', (
   for (const guide of guides) {
     const url = encodeURI(`/${guide.path}/`);
     assert.equal(existsSync(join(dist, guide.path, 'index.html')), includeDrafts, `Unexpected page ${url}`);
-    for (const [name, content] of [['search', searchData], ['HTML', pages], ['feed', feed], ['redirects', redirects], ['sitemap', sitemap]]) {
+    for (const [name, content] of [['search', searchData], ['HTML', pages], ['feed', feed], ['sitemap', sitemap]]) {
       assert.equal(content.includes(url), includeDrafts, `Unexpected ${name} reference to ${url}`);
     }
+    assert.equal(redirects.includes(url), includeDrafts && Boolean(guide.legacyPaths?.length), `Unexpected redirects reference to ${url}`);
   }
   assert.ok(existsSync(join(dist, 'ontdek/masca/index.html')), 'Published places must remain available');
 });
