@@ -64,7 +64,19 @@ export default defineConfig({
         if (!existing.includes(marker)) throw new Error('Missing legacy redirect insertion point in .htaccess.');
         writeFileSync(new URL('.htaccess', dir), existing.replace(marker, `  # Generated new-site redirects (requires mod_rewrite).\n${rules}\n\n${marker}`));
         copyFileSync(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
-        writeFileSync(new URL('robots.txt', dir), `User-agent: *\nAllow: /\nSitemap: ${new URL('/sitemap.xml', site).href}\n`);
+        writeFileSync(new URL('robots.txt', dir), `User-agent: *
+Allow: /
+Sitemap: ${new URL('/sitemap.xml', site).href}
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: Exabot
+Disallow: /
+
+User-agent: proximic
+Disallow: /
+`);
       },
     },
   }],

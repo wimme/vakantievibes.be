@@ -87,6 +87,8 @@ The existing `/sitemap.xml` URL serves a copy of the sitemap index, which
 links to the generated sitemap files. These list HTML pages at the configured
 `SITE_URL` and exclude the 404 and data endpoints. Preview pages are still
 marked `noindex`, even though the sitemap is generated for inspection.
+The generated `robots.txt` retains the sitemap URL and allows general crawling,
+but requests that MJ12bot, Exabot and proximic do not crawl the site.
 
 ### SEO metadata
 

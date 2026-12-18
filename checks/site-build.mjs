@@ -46,3 +46,12 @@ test('normal pages are indexable only in release builds', () => {
     assert.equal(noindex, !release, `Unexpected indexing state in ${file}`);
   }
 });
+
+test('robots blocks the selected crawlers without blocking general crawling or removing the sitemap', () => {
+  const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+  const groups = robots.trim().split(/\n\s*\n/);
+  assert.ok(groups.includes(`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml`));
+  for (const agent of ['MJ12bot', 'Exabot', 'proximic']) {
+    assert.ok(groups.includes(`User-agent: ${agent}\nDisallow: /`), `Missing crawl restriction for ${agent}`);
+  }
+});
