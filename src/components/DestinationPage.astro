@@ -28,7 +28,8 @@ const islandGroup = destination.data.type === 'island-group';
 const island = destination.data.type === 'island' || islandGroup;
 ---
 
-<Base title={text.data.title} description={text.data.description}>
+<Base title={text.data.title} description={text.data.description}
+  image={{ src: destination.data.image, alt: text.data.imageAlt }} collection>
   <div class="destination-hero">
     <img src={proxyImageUrl(destination.data.image, 1200)} srcset={proxyImageSrcset(destination.data.image)} sizes="100vw" alt={text.data.imageAlt} width="1400" height="900" fetchpriority="high" />
     <div class="shell destination-hero-content">

@@ -4,15 +4,17 @@ import { nl } from '../i18n/nl';
 import { getDestinations } from '../lib/content';
 import { destinationUrl, destinationsUrl, guidesUrl, mapUrl, searchUrl } from '../lib/urls';
 import Analytics from '../components/Analytics.astro';
+import Seo from '../components/Seo.astro';
+import type { SeoDetails } from '../lib/seo';
 
-interface Props {
+interface Props extends SeoDetails {
   title: string;
   description: string;
   solidHeader?: boolean;
   noindex?: boolean;
 }
 
-const { title, description, solidHeader = false, noindex = false } = Astro.props;
+const { title, description, solidHeader = false, noindex = false, ...seo } = Astro.props;
 const release = import.meta.env.SITE_RELEASE === '1';
 const destinations = (await getDestinations()).filter(({ text }) => text.data.locale === 'nl');
 const countries = destinations.filter(({ destination }) => destination.data.type === 'country')
@@ -26,8 +28,7 @@ const islands = destinations.filter(({ destination }) => destination.data.type =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    {(!release || noindex) && <meta name="robots" content="noindex,nofollow" />}
+    <Seo title={title} description={description} noindex={noindex} {...seo} />
     <link rel="preconnect" href="https://img.vakantievibes.be" />
     <link rel="alternate" type="application/rss+xml" title={nl.guides.feedTitle} href="/feed.xml" />
     <title>{title} | VakantieVibes</title>

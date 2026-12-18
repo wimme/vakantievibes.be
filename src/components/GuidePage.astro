@@ -28,7 +28,10 @@ const accommodationCollection = collection && groups.every(({ entries }) =>
 );
 ---
 
-<Base title={guide.data.title} description={guide.data.description}>
+<Base title={guide.data.title} description={guide.data.description}
+  image={guide.data.image && guide.data.imageAlt ? { src: guide.data.image, alt: guide.data.imageAlt } : undefined}
+  collection={collection}
+  article={!collection ? { datePublished: guide.data.date } : undefined}>
   <div class="destination-hero">
     {guide.data.image && guide.data.imageAlt && (
       <img src={proxyImageUrl(guide.data.image, 1200)} srcset={proxyImageSrcset(guide.data.image)} sizes="100vw" alt={guide.data.imageAlt} width="1400" height="900" fetchpriority="high" />

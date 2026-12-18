@@ -88,6 +88,22 @@ links to the generated sitemap files. These list HTML pages at the configured
 `SITE_URL` and exclude the 404 and data endpoints. Preview pages are still
 marked `noindex`, even though the sitemap is generated for inspection.
 
+### SEO metadata
+
+The shared layout uses `astro-seo` for canonical URLs, Open Graph and Twitter
+cards. Canonicals use the configured `SITE_URL`, omit query strings and
+fragments, and retain each page's own path, including paginated lists.
+Content pages use their existing cover photo; pages without one use the
+homepage image. Image descriptions accompany social previews.
+
+JSON-LD is checked against `schema-dts` types: the site and publisher,
+individual web pages, story publication dates, collections, place coordinates,
+and breadcrumbs matching the visible navigation. No ratings, modification
+dates or translations are invented. The 404 page has neither a canonical
+link nor structured data. Preview builds remain `noindex`; only release
+builds permit indexing. Run `node --test checks/seo-build.mjs` after a build
+to validate the generated metadata.
+
 ### Draft content
 
 The development server and `npm run build:preview` include content inside

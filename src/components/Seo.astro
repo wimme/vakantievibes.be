@@ -1,0 +1,43 @@
+---
+import { SEO } from 'astro-seo';
+import home from '../content/home/nl.json';
+import { proxyImageUrl } from '../lib/images';
+import { pageSchema, serializeSchema, type SeoDetails } from '../lib/seo';
+import { nl } from '../i18n/nl';
+
+interface Props extends SeoDetails {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false, ...details } = Astro.props;
+if (!Astro.site) throw new Error('SEO requires a configured site origin.');
+const url = new URL(Astro.url.pathname, Astro.site);
+const source = details.image ?? { src: home.heroImage, alt: home.heroAlt };
+const image = { src: proxyImageUrl(source.src, 1200), alt: source.alt };
+const excluded = import.meta.env.SITE_RELEASE !== '1' || noindex;
+---
+
+<SEO
+  description={description}
+  canonical={noindex ? null : url}
+  noindex={excluded}
+  nofollow={excluded}
+  openGraph={{
+    basic: { title, type: details.article ? 'article' : 'website', image: image.src, url },
+    optional: { description, locale: nl.lang.replace('-', '_'), siteName: 'VakantieVibes' },
+    image: { alt: image.alt },
+    article: details.article ? { publishedTime: details.article.datePublished } : undefined,
+  }}
+  twitter={{
+    card: 'summary_large_image',
+    title,
+    description,
+    image: image.src,
+    imageAlt: image.alt,
+  }}
+/>
+{!noindex && <script type="application/ld+json" set:html={serializeSchema(pageSchema({
+  ...details, url, title, description, language: nl.lang, image,
+}))} />}

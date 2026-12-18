@@ -12,7 +12,7 @@ test('404 page is usable, excluded from indexing and configured for Apache', () 
   const html = readFileSync(join(dist, '404.html'), 'utf8');
   assert.match(html, /Pagina niet gevonden/);
   assert.match(html, /href="\/"/);
-  assert.match(html, /<meta name="robots" content="noindex,nofollow"/);
+  assert.match(html, /<meta name="robots" content="noindex,\s*nofollow"/);
   assert.match(readFileSync(join(dist, '.htaccess'), 'utf8'), /ErrorDocument 404 \/404\.html/);
 });
 
@@ -42,7 +42,7 @@ test('normal pages are indexable only in release builds', () => {
   const release = process.env.SITE_RELEASE === '1';
   for (const file of globSync('**/index.html', { cwd: dist })) {
     const html = readFileSync(join(dist, file), 'utf8');
-    const noindex = /<meta name="robots" content="noindex,nofollow"/.test(html);
+    const noindex = /<meta name="robots" content="noindex,\s*nofollow"/.test(html);
     assert.equal(noindex, !release, `Unexpected indexing state in ${file}`);
   }
 });

@@ -1,5 +1,6 @@
 ---
 import { nl } from '../i18n/nl';
+import { breadcrumbSchema, serializeSchema } from '../lib/seo';
 
 interface Props {
   ancestors: { label: string; href: string }[];
@@ -7,6 +8,8 @@ interface Props {
 }
 
 const { ancestors, current } = Astro.props;
+if (!Astro.site) throw new Error('Breadcrumbs require a configured site origin.');
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <nav class="shell breadcrumbs" aria-label={nl.navigation.breadcrumbs}>
@@ -17,3 +20,4 @@ const { ancestors, current } = Astro.props;
     <li aria-current="page">{current}</li>
   </ol>
 </nav>
+<script type="application/ld+json" set:html={serializeSchema(breadcrumbSchema(ancestors, current, url))} />

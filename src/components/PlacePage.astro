@@ -24,7 +24,9 @@ const bookingLinks = text.data.bookingLinks ?? [];
 const travelInfo = await getTravelInfo(destinationText.data.travelInfo, text.data.locale);
 ---
 
-<Base title={text.data.title} description={text.data.description}>
+<Base title={text.data.title} description={text.data.description}
+  image={cover ? { src: cover.url, alt: text.data.photoAlt[cover.id] } : undefined}
+  place={{ latitude, longitude }}>
   <div class:list={['place-hero', { 'place-hero-without-photo': !cover }]}>
     {cover && <img src={proxyImageUrl(cover.url, 1200)} srcset={proxyImageSrcset(cover.url)} sizes="100vw" alt={text.data.photoAlt[cover.id]} width="1400" height="900" fetchpriority="high" />}
     <div class="shell place-hero-content">

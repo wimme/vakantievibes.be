@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "SITE_INCLUDE_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "SITE_INCLUDE_DRAFTS=0 ASTRO_TELEMETRY_DISABLED=1 astro check && SITE_INCLUDE_DRAFTS=0 ASTRO_TELEMETRY_DISABLED=1 astro build && SITE_INCLUDE_DRAFTS=0 node --test checks/search-build.mjs checks/drafts-build.mjs checks/privacy-build.mjs checks/images-build.mjs checks/site-build.mjs",
-    "build:preview": "SITE_INCLUDE_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro check && SITE_INCLUDE_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro build && SITE_INCLUDE_DRAFTS=1 node --test checks/search-build.mjs checks/drafts-build.mjs checks/privacy-build.mjs checks/images-build.mjs checks/site-build.mjs",
+    "build": "SITE_INCLUDE_DRAFTS=0 ASTRO_TELEMETRY_DISABLED=1 astro check && SITE_INCLUDE_DRAFTS=0 ASTRO_TELEMETRY_DISABLED=1 astro build && SITE_INCLUDE_DRAFTS=0 node --test checks/search-build.mjs checks/drafts-build.mjs checks/privacy-build.mjs checks/images-build.mjs checks/site-build.mjs checks/seo-build.mjs",
+    "build:preview": "SITE_INCLUDE_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro check && SITE_INCLUDE_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro build && SITE_INCLUDE_DRAFTS=1 node --test checks/search-build.mjs checks/drafts-build.mjs checks/privacy-build.mjs checks/images-build.mjs checks/site-build.mjs checks/seo-build.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "test": "node --test"
   },
@@ -16,12 +16,14 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^6.4.8",
+    "astro-seo": "^1.2.0",
     "js-yaml": "^4.3.2",
     "mapbox-gl": "3.16.0",
     "parse5": "^8.1.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "schema-dts": "^2.1.0",
     "typescript": "^5.9.3",
     "xml-js": "^1.6.11"
   }
