@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { test } from 'node:test';
@@ -70,8 +70,8 @@ test('place links to legacy articles target the new local guides', () => {
 
 test('regional collections keep every source pin, walking embed and heading fragment', async () => {
   const guides = filesIn(join(content, 'guides')).map(readMarkdown)
-    .filter(({ data }) => data.locale === 'nl' && /\/\d{4}-\d{2}-\d{2}-(?:tenerife-(?:noord|zuid|teide)|mallorca-(?:oost|west)|dordrecht|luberon|vaucluse|spanje-zuid)\.md$/.test(data.source ?? ''));
-  assert.equal(guides.length, 9);
+    .filter(({ data }) => data.locale === 'nl' && /\/\d{4}-\d{2}-\d{2}-(?:tenerife-(?:noord|noordoost|zuid|teide)|mallorca-(?:oost|west)|dordrecht|luberon|vaucluse|spanje-zuid)\.md$/.test(data.source ?? ''));
+  assert.equal(guides.length, 10);
   const migrations = JSON.parse(readFileSync(join(content, 'legacy-marker-migrations.json'), 'utf8'));
   const texts = new Map(filesIn(join(content, 'place-texts')).map(readMarkdown)
     .filter(({ data }) => data.locale === 'nl').map((text) => [text.data.placeId, text]));
@@ -92,6 +92,9 @@ test('regional collections keep every source pin, walking embed and heading frag
       assert.ok(pinBodies.some((body) => body.includes(src)), `Walking embed lost: ${src}`);
       assert.ok(!guide.body.includes(src), `Walking details duplicated in collection: ${src}`);
     }
+    for (const paragraph of (source.sections ?? []).flatMap((section) => section.split(/\n\s*\n/))) {
+      assert.ok([guide.body, ...pinBodies].some((body) => body.includes(paragraph)), `Source text lost: ${guide.data.source}`);
+    }
     const rendered = await renderer.render(guide.body);
     const targets = new Set([
       ...[...rendered.code.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]),
@@ -100,6 +103,26 @@ test('regional collections keep every source pin, walking embed and heading frag
     for (const heading of source.headings) {
       assert.ok(targets.has(heading), `Legacy heading lost: ${guide.data.source}#${heading}`);
     }
+  }
+});
+
+test('northeast Tenerife retains all draft marker coordinates without duplicating the existing Taborno hike', () => {
+  const source = '_drafts/tenerife/2024-01-31-tenerife-noordoost.md';
+  const guide = readMarkdown(join(content, 'guides/nl/spanje/canarische-eilanden/tenerife/_drafts/tenerife-noordoost.md'));
+  const ids = guide.data.groups.flatMap((group) => group.places.map(({ placeId }) => placeId));
+  const places = new Map(globSync('places/**/*.json', { cwd: content }).map((path) => {
+    const file = join(content, path);
+    return [basename(file, '.json'), { file, ...JSON.parse(readFileSync(file, 'utf8')) }];
+  }));
+  const migrations = JSON.parse(readFileSync(join(content, 'legacy-marker-migrations.json'), 'utf8')).filter((item) => item.source.post === source);
+  assert.equal(ids.length, legacy[source].markers.length);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.includes('mirador-roque-de-taborno'));
+  assert.ok(!ids.includes('roque-de-taborno'));
+  for (const migration of migrations) {
+    const place = places.get(migration.placeId);
+    assert.ok(place.file.includes(`${join('tenerife', '_drafts')}/`), `Pin is not a draft: ${migration.placeId}`);
+    assert.deepEqual([place.latitude, place.longitude], legacy[source].markers[migration.source.markerIndex - 1].position);
   }
 });
 

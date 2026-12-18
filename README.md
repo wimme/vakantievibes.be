@@ -116,6 +116,10 @@ The Andalusia collection and its place records and translations are in
 `_drafts` folders. To publish a place, move both its shared record and its
 translations out of `_drafts`; move a collection out only when all referenced
 places are published. Drafts remain readable to anyone with repository access.
+The northeast Tenerife collection is also a draft, with all 26 original marker
+locations and six walking embeds retained on its pin pages. Its Taborno
+viewpoint is a separate location from the existing Roque de Taborno hiking
+departure pin. Some source markers have no detailed text or photos yet.
 Existing old URLs for excluded collections receive no generated redirect to
 the draft; decide how to handle those URLs before launch.
 
