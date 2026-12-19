@@ -2,6 +2,7 @@
   "latitude": 28.027116,
   "longitude": -16.548951,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["el-medano"],
   "type": "nature",
   "mapIcon": "mountain",
   "photos": [

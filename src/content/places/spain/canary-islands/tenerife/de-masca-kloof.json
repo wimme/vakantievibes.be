@@ -2,6 +2,7 @@
   "latitude": 28.301724,
   "longitude": -16.840067,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["masca"],
   "type": "walking",
   "mapIcon": "climbing",
   "photos": []

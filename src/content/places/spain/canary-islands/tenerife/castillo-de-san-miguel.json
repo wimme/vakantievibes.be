@@ -2,6 +2,7 @@
   "latitude": 28.3731838,
   "longitude": -16.7661784,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["garachico"],
   "type": "landmark",
   "mapIcon": "castle",
   "photos": [

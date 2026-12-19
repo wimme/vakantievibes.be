@@ -34,6 +34,11 @@ historical migration details are not a substitute for the code or tests.
   unique. Keep localized `placeId` references and homepage selections aligned.
   Supply alt text for every photo ID. Accommodation texts require booking
   links; keep affiliate flags accurate.
+- Set a place's optional `parentPlaceIds` when it belongs in one or more
+  place overviews. Parent pages show descendants once on cards and maps.
+  Breadcrumbs use an unambiguous parent chain; otherwise the place links to
+  its direct parents separately. Select relationships editorially, not solely
+  by distance. Missing parents, translations, duplicates and cycles fail validation.
 - Publish a draft place by moving both its shared record and localized text
   out of `_drafts`. Publish a collection only when its referenced places are
   available. Content is visible to anyone with repository access.

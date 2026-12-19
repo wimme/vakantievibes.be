@@ -2,6 +2,7 @@
   "latitude": 28.5095813,
   "longitude": -16.1851715,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["santa-cruz-de-tenerife"],
   "type": "beach",
   "mapIcon": "beach",
   "photos": []

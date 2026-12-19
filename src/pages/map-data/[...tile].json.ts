@@ -2,7 +2,7 @@ import type { APIContext } from 'astro';
 import { getDestinations, getGuides, getPlaces } from '../../lib/content';
 import { mapPlace } from '../../lib/map-content';
 import { createMapTiles } from '../../lib/map-tiles';
-import { destinationAncestors } from '../../lib/places';
+import { destinationAncestors, placeDescendants, placeMapScope } from '../../lib/places';
 import { guideMapScope, resolveGuideGroups } from '../../lib/guide-groups';
 
 export async function getStaticPaths() {
@@ -20,6 +20,10 @@ export async function getStaticPaths() {
   }
   for (const guide of guides.filter(({ data }) => data.locale === 'nl' && data.kind === 'collection')) {
     scopes.set(guideMapScope(guide), resolveGuideGroups(guide, places).flatMap((group) => group.entries));
+  }
+  for (const entry of places) {
+    const children = placeDescendants(entry, places);
+    if (children.length) scopes.set(placeMapScope(entry.place.id), [entry, ...children]);
   }
   return [...scopes].flatMap(([scope, entries]) =>
     [...createMapTiles(entries.map(mapPlace))].map(([key, tile]) => ({

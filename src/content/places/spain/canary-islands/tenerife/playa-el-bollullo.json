@@ -2,6 +2,7 @@
   "latitude": 28.4176306,
   "longitude": -16.5202928,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["puerto-de-la-cruz", "la-orotava"],
   "type": "beach",
   "mapIcon": "beach",
   "photos": []

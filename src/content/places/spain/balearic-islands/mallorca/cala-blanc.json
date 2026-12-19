@@ -2,6 +2,7 @@
   "latitude": 39.5004952,
   "longitude": 3.2989162,
   "destinationId": "mallorca",
+  "parentPlaceIds": ["cala-romantica"],
   "type": "beach",
   "mapIcon": "beach",
   "photos": [

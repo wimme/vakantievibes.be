@@ -2,6 +2,7 @@
   "latitude": 39.783333,
   "longitude": 3.1,
   "destinationId": "mallorca",
+  "parentPlaceIds": ["alcudia"],
   "type": "nature",
   "mapIcon": "pedestrian",
   "photos": [

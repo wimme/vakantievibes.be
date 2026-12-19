@@ -2,6 +2,7 @@
   "latitude": 28.0599255,
   "longitude": -16.7327559,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["playa-de-las-americas"],
   "type": "accommodation",
   "mapIcon": "lodging",
   "photos": []

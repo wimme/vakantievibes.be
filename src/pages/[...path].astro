@@ -9,7 +9,7 @@ import { getDestinations, getGuides, getPlaces } from '../lib/content';
 import { nl } from '../i18n/nl';
 import { explorePages, exploreUrl, matchesExploreFilter, sortExplorePlaces } from '../lib/explore';
 import { mapBounds } from '../lib/map-content';
-import { destinationAncestors } from '../lib/places';
+import { destinationAncestors, placeAncestors, placeDescendants, placeParents } from '../lib/places';
 import migrations from '../content/legacy-marker-migrations.json';
 
 export async function getStaticPaths() {
@@ -44,6 +44,9 @@ export async function getStaticPaths() {
         kind: 'place' as const,
         entry,
         ancestors: destinationAncestors({ destination: entry.destination, text: entry.destinationText }, destinations),
+        parentPlaces: placeAncestors(entry, places),
+        directParents: placeParents(entry, places),
+        children: placeDescendants(entry, places).sort((a, b) => a.text.data.title.localeCompare(b.text.data.title, 'nl-BE')),
       },
     }));
   const mapPlaces = sortExplorePlaces(places.filter(({ text }) => text.data.locale === 'nl'));
@@ -95,7 +98,7 @@ const props = Astro.props;
 ---
 
 {props.kind === 'place'
-  ? <PlacePage entry={props.entry} ancestors={props.ancestors} />
+  ? <PlacePage entry={props.entry} ancestors={props.ancestors} parentPlaces={props.parentPlaces} directParents={props.directParents} children={props.children} />
   : props.kind === 'destination'
     ? <DestinationPage entry={props.entry} ancestors={props.ancestors} children={props.children} places={props.places} guides={props.guides} />
     : props.kind === 'guide'

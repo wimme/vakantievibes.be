@@ -2,6 +2,7 @@
   "latitude": 28.0802824,
   "longitude": -16.7282189,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["costa-adeje"],
   "type": "landmark",
   "mapIcon": "swimming",
   "photos": []

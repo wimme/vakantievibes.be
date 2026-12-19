@@ -2,6 +2,7 @@
   "latitude": 28.0917612,
   "longitude": -16.7389422,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["costa-adeje"],
   "type": "accommodation",
   "mapIcon": "lodging",
   "photos": []

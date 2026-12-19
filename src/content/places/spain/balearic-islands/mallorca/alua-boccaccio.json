@@ -2,6 +2,7 @@
   "latitude": 39.8313807,
   "longitude": 3.116114,
   "destinationId": "mallorca",
+  "parentPlaceIds": ["port-de-alcudia"],
   "type": "accommodation",
   "mapIcon": "lodging",
   "photos": [

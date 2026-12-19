@@ -60,6 +60,7 @@ const places = defineCollection({
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
     destinationId: id,
+    parentPlaceIds: z.array(id).min(1).optional(),
     type: z.enum(['village', 'city', 'landmark', 'beach', 'walking', 'nature', 'zoo', 'accommodation']),
     mapIcon: z.enum(MAP_ICONS).optional(),
     photos: z.array(z.object({ id, url: z.url() })),

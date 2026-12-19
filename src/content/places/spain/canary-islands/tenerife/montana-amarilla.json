@@ -2,6 +2,7 @@
   "latitude": 28.0110586,
   "longitude": -16.6361233,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["costa-del-silencio"],
   "type": "nature",
   "mapIcon": "mountain",
   "photos": []

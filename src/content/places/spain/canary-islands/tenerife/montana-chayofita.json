@@ -2,6 +2,7 @@
   "latitude": 28.0552219,
   "longitude": -16.7206733,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["los-cristianos"],
   "type": "nature",
   "mapIcon": "mountain",
   "photos": []

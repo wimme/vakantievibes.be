@@ -2,6 +2,7 @@
   "latitude": 28.0525677,
   "longitude": -16.7244411,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["playa-de-las-americas", "los-cristianos"],
   "type": "beach",
   "mapIcon": "beach",
   "photos": []

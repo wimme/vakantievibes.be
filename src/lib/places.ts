@@ -84,10 +84,70 @@ export function stablePlaceIds<P extends { id: string }>(places: P[]) {
   });
 }
 
+type PlaceHierarchyEntry = {
+  place: { id: string; data: { parentPlaceIds?: string[] } };
+  text: { data: { locale: string } };
+};
+
+export function placeParents<P extends PlaceHierarchyEntry>(entry: P, places: P[]) {
+  return (entry.place.data.parentPlaceIds ?? []).map((parentId) => {
+    const parent = places.find(({ place, text }) =>
+      place.id === parentId && text.data.locale === entry.text.data.locale,
+    );
+    if (!parent) throw new Error(`Missing ${entry.text.data.locale} parent place "${parentId}" for "${entry.place.id}".`);
+    return parent;
+  });
+}
+
+export function placeAncestors<P extends PlaceHierarchyEntry>(entry: P, places: P[]) {
+  const ancestors: P[] = [];
+  let current = entry;
+  while (true) {
+    const parents = placeParents(current, places);
+    if (parents.length > 1) return [];
+    const parent = parents[0];
+    if (!parent) break;
+    if (parent.place.id === entry.place.id || ancestors.some(({ place }) => place.id === parent.place.id)) {
+      throw new Error(`Place cycle involving "${entry.place.id}".`);
+    }
+    ancestors.unshift(parent);
+    current = parent;
+  }
+  return ancestors;
+}
+
+export function placeDescendants<P extends PlaceHierarchyEntry>(entry: P, places: P[]) {
+  const childrenByParent = new Map<string, P[]>();
+  for (const candidate of places) {
+    if (candidate.text.data.locale !== entry.text.data.locale) continue;
+    for (const parentId of candidate.place.data.parentPlaceIds ?? []) {
+      const children = childrenByParent.get(parentId) ?? [];
+      children.push(candidate);
+      childrenByParent.set(parentId, children);
+    }
+  }
+  const found = new Set([entry.place.id]);
+  const descendants: P[] = [];
+  const queue = [entry.place.id];
+  for (const id of queue) {
+    for (const child of childrenByParent.get(id) ?? []) {
+      if (found.has(child.place.id)) continue;
+      found.add(child.place.id);
+      descendants.push(child);
+      queue.push(child.place.id);
+    }
+  }
+  return descendants;
+}
+
+export function placeMapScope(id: string) {
+  return `place-${id}`;
+}
+
 export function resolvePlaces<
   D extends { id: string },
   DT extends { data: { destinationId: string; locale: string } },
-  P extends { id: string; data: { destinationId: string; type: string; photos: { id: string }[] } },
+  P extends { id: string; data: { destinationId: string; parentPlaceIds?: string[]; type: string; photos: { id: string }[] } },
   T extends { id: string; data: { placeId: string; locale: string; slug: string; photoAlt: Record<string, string>; bookingLinks?: { title: string; href: string; affiliate: boolean }[] } },
 >(places: P[], texts: T[], destinations: D[], destinationTexts: { destination: D; text: DT }[]) {
   const destinationsById = new Map(destinations.map((destination) => [destination.id, destination]));
@@ -103,9 +163,25 @@ export function resolvePlaces<
     if (new Set(photoIds).size !== photoIds.length) {
       throw new Error(`Duplicate photo ID in place "${place.id}".`);
     }
+    const parentIds = place.data.parentPlaceIds ?? [];
+    if (new Set(parentIds).size !== parentIds.length) throw new Error(`Duplicate parent place for "${place.id}".`);
   }
+  const checked = new Set<string>();
+  const checkParents = (place: P, visiting: Set<string>) => {
+    if (visiting.has(place.id)) throw new Error(`Place cycle involving "${place.id}".`);
+    if (checked.has(place.id)) return;
+    visiting.add(place.id);
+    for (const parentId of place.data.parentPlaceIds ?? []) {
+      const parent = placesById.get(parentId);
+      if (!parent) throw new Error(`Unknown parent place "${parentId}" for "${place.id}".`);
+      checkParents(parent, visiting);
+    }
+    visiting.delete(place.id);
+    checked.add(place.id);
+  };
+  for (const place of places) checkParents(place, new Set());
 
-  return texts.map((text) => {
+  const resolved = texts.map((text) => {
     const place = placesById.get(text.data.placeId);
     if (!place) {
       throw new Error(`Unknown place "${text.data.placeId}" in "${text.id}".`);
@@ -138,4 +214,6 @@ export function resolvePlaces<
 
     return { place, text, destination: destination.destination, destinationText: destination.text };
   });
+  for (const entry of resolved) placeParents(entry, resolved);
+  return resolved;
 }

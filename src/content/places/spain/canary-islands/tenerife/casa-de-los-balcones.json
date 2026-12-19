@@ -2,6 +2,7 @@
   "latitude": 28.388329,
   "longitude": -16.5259976,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["la-orotava"],
   "type": "landmark",
   "mapIcon": "museum",
   "photos": []

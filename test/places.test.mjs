@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { destinationAncestors, resolveDestinations, resolvePlaces, stablePlaceIds } from '../src/lib/places.ts';
+import { destinationAncestors, placeAncestors, placeDescendants, placeParents, resolveDestinations, resolvePlaces, stablePlaceIds } from '../src/lib/places.ts';
 
 const destinations = [{ id: 'tenerife' }];
 const destinationText = (destinationId, locale, path) => ({
@@ -35,6 +35,66 @@ test('links translations to shared places and allows localized slugs', () => {
     text('erjos', 'nl', 'erjos'),
   ]);
   assert.deepEqual(results.map(({ place }) => place.id), ['masca', 'masca', 'erjos']);
+});
+
+test('links localized parents and lists descendants in the same locale', () => {
+  const town = place('town');
+  const sight = place('sight');
+  sight.data.parentPlaceIds = ['town'];
+  const detail = place('detail');
+  detail.data.parentPlaceIds = ['sight'];
+  const entries = resolve([town, sight, detail], [
+    text('town', 'nl', 'stad'), text('sight', 'nl', 'bezienswaardigheid'),
+    text('detail', 'nl', 'detail'), text('town', 'en', 'town'), text('sight', 'en', 'sight'),
+  ]);
+  assert.deepEqual(placeDescendants(entries[0], entries).map(({ place }) => place.id), ['sight', 'detail']);
+  assert.deepEqual(placeAncestors(entries[2], entries).map(({ place }) => place.id), ['town', 'sight']);
+  assert.deepEqual(placeDescendants(entries[3], entries).map(({ text }) => text.data.slug), ['sight']);
+});
+
+test('supports multiple parents and deduplicates descendants in a diamond', () => {
+  const root = place('root');
+  const left = place('left');
+  const right = place('right');
+  const child = place('child');
+  const detail = place('detail');
+  left.data.parentPlaceIds = ['root'];
+  right.data.parentPlaceIds = ['root'];
+  child.data.parentPlaceIds = ['left', 'right'];
+  detail.data.parentPlaceIds = ['child'];
+  const entries = resolve([root, left, right, child, detail], [
+    text('root', 'nl', 'root'), text('left', 'nl', 'left'), text('right', 'nl', 'right'),
+    text('child', 'nl', 'child'), text('detail', 'nl', 'detail'),
+  ]);
+  assert.deepEqual(placeParents(entries[3], entries).map(({ place }) => place.id), ['left', 'right']);
+  assert.deepEqual(placeAncestors(entries[3], entries), []);
+  assert.deepEqual(placeAncestors(entries[4], entries), []);
+  assert.deepEqual(placeParents(entries[4], entries).map(({ place }) => place.id), ['child']);
+  assert.deepEqual(placeDescendants(entries[0], entries).map(({ place }) => place.id), ['left', 'right', 'child', 'detail']);
+});
+
+test('rejects unknown, duplicate, cyclic and untranslated place parents', () => {
+  const child = place('child');
+  child.data.parentPlaceIds = ['parent'];
+  assert.throws(() => resolve([child], []), /Unknown parent place/);
+  const parent = place('parent');
+  assert.throws(() => resolve([parent, child], [text('child', 'nl', 'child')]), /Missing nl parent place/);
+  child.data.parentPlaceIds = ['parent', 'parent'];
+  assert.throws(() => resolve([parent, child], []), /Duplicate parent place/);
+  child.data.parentPlaceIds = ['parent'];
+  parent.data.parentPlaceIds = ['child'];
+  assert.throws(() => resolve([parent, child], []), /Place cycle/);
+  child.data.parentPlaceIds = ['child'];
+  assert.throws(() => resolve([child], []), /Place cycle/);
+  const other = place('other');
+  child.data.parentPlaceIds = ['other', 'parent'];
+  assert.throws(() => resolve([parent, child, other], [
+    text('child', 'nl', 'child'), text('other', 'nl', 'other'),
+  ]), /Place cycle/);
+  parent.data.parentPlaceIds = [];
+  assert.throws(() => resolve([parent, child, other], [
+    text('child', 'nl', 'child'), text('other', 'nl', 'other'),
+  ]), /Missing nl parent place "parent"/);
 });
 
 test('accommodation booking links belong to each translation', () => {

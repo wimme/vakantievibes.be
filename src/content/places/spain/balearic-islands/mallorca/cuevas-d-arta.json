@@ -2,6 +2,7 @@
   "latitude": 39.6561,
   "longitude": 3.4508,
   "destinationId": "mallorca",
+  "parentPlaceIds": ["arta", "capdepera"],
   "type": "landmark",
   "mapIcon": "monument",
   "photos": []

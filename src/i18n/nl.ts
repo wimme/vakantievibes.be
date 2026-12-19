@@ -179,7 +179,11 @@ export const nl = {
     photoLoading: 'Foto laden...',
     photoError: 'De foto kon niet worden geladen. Probeer een andere foto.',
     location: 'Ligging',
+    inAndAround: 'In en rond',
     mapLabel: (name: string) => `Kaart met de ligging van ${name}`,
+    childrenMapLabel: (name: string) => `Kaart met plekken in en rond ${name}`,
+    childrenHeading: (name: string) => `Ontdek plekken in en rond ${name}`,
+    relatedLocations: 'Ontdek ook deze plaatsen',
   },
   booking: {
     accommodation: 'Waar overnachten?',

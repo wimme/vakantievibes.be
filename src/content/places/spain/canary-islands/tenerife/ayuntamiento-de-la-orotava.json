@@ -2,7 +2,10 @@
   "latitude": 28.389203,
   "longitude": -16.5249682,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["la-orotava"],
   "type": "landmark",
   "mapIcon": "town-hall",
-  "photos": []
+  "photos": [
+    { "id": "cover", "url": "https://img.vakantievibes.be/IMG_1811.JPG" }
+  ]
 }

@@ -2,6 +2,7 @@
   "latitude": 28.4175429,
   "longitude": -16.5457134,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["puerto-de-la-cruz"],
   "type": "landmark",
   "mapIcon": "landmark",
   "photos": []

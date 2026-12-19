@@ -18,7 +18,7 @@ const viewerWidths = [1000, 1200, 1500, 2000, 3000];
   <div class="photo-gallery-grid">
     {photos.map((photo) => (
       <a href={proxyImageUrl(photo.url, 2000)} data-photo-srcset={proxyImageSrcset(photo.url, viewerWidths)} aria-label={nl.place.enlarge(photoAlt[photo.id])}>
-        <img src={proxyImageUrl(photo.url, 600)} srcset={proxyImageSrcset(photo.url, thumbnailWidths)} sizes="(max-width: 700px) calc(50vw - 25px), 340px" alt={photoAlt[photo.id]} width="800" height="600" loading="lazy" />
+        <img src={proxyImageUrl(photo.url, 600)} srcset={proxyImageSrcset(photo.url, thumbnailWidths)} sizes="(max-width: 700px) calc(50vw - 26px), (max-width: 804px) calc(50vw - 188px), (max-width: 1224px) calc(33.3333vw - 54px), 354px" alt={photoAlt[photo.id]} width="800" height="600" loading="lazy" />
       </a>
     ))}
   </div>

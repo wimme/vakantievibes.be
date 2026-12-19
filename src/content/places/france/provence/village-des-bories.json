@@ -2,6 +2,7 @@
   "latitude": 43.906398,
   "longitude": 5.180958,
   "destinationId": "france",
+  "parentPlaceIds": ["gordes"],
   "type": "landmark",
   "mapIcon": "monument",
   "photos": [

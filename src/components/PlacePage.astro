@@ -2,20 +2,25 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PlaceMap from './PlaceMap.astro';
+import PlaceCards from './PlaceCards.astro';
 import PhotoGallery from './PhotoGallery.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import BookingSidebar from './BookingSidebar.astro';
 import { getTravelInfo, type getDestinations, type getPlaces } from '../lib/content';
 import { proxyImageSrcset, proxyImageUrl } from '../lib/images';
 import { nl } from '../i18n/nl';
-import { destinationUrl, destinationsUrl } from '../lib/urls';
+import { destinationUrl, destinationsUrl, placeUrl } from '../lib/urls';
+import { placeMapScope } from '../lib/places';
 
 interface Props {
   entry: Awaited<ReturnType<typeof getPlaces>>[number];
   ancestors: Awaited<ReturnType<typeof getDestinations>>;
+  parentPlaces: Awaited<ReturnType<typeof getPlaces>>;
+  directParents: Awaited<ReturnType<typeof getPlaces>>;
+  children: Awaited<ReturnType<typeof getPlaces>>;
 }
 
-const { entry, ancestors } = Astro.props;
+const { entry, ancestors, parentPlaces, directParents, children } = Astro.props;
 const { place, text, destinationText } = entry;
 const { Content } = await render(text);
 const { latitude, longitude } = place.data;
@@ -41,10 +46,17 @@ const travelInfo = await getTravelInfo(destinationText.data.travelInfo, text.dat
     { label: nl.navigation.destinations, href: destinationsUrl() },
     ...ancestors.map(({ text }) => ({ label: text.data.title, href: destinationUrl(text.data.path) })),
     { label: destinationText.data.title, href: destinationUrl(destinationText.data.path) },
+    ...parentPlaces.map(({ text }) => ({ label: text.data.title, href: placeUrl(text.data.slug) })),
   ]} current={text.data.title} />
   <div class="shell place-layout">
     <article class="prose">
       <Content />
+      {directParents.length > 0 && parentPlaces.length === 0 && (
+        <nav aria-label={nl.place.relatedLocations}>
+          <h2>{nl.place.relatedLocations}</h2>
+          <ul>{directParents.map(({ text }) => <li><a href={placeUrl(text.data.slug)}>{text.data.title}</a></li>)}</ul>
+        </nav>
+      )}
       {place.data.photos.length > 1 && (
         <PhotoGallery photos={place.data.photos} photoAlt={text.data.photoAlt} title={text.data.title} />
       )}
@@ -52,8 +64,15 @@ const travelInfo = await getTravelInfo(destinationText.data.travelInfo, text.dat
     <aside class="page-sidebar">
       <section id="location" class="sidebar-card location">
         <h2>{nl.place.location}</h2>
-        <p>{destinationText.data.title}</p>
-        <PlaceMap places={[entry]} label={nl.place.mapLabel(text.data.title)} />
+        <p>
+          {directParents.length > 0 && (
+            <>{nl.place.inAndAround}{' '}{directParents.map(({ text }, index) => (
+              <>{index > 0 && (index === directParents.length - 1 ? ' en ' : ', ')}<a href={placeUrl(text.data.slug)}>{text.data.title}</a></>
+            ))}{' · '}</>
+          )}
+          {destinationText.data.title}
+        </p>
+        <PlaceMap places={[entry, ...children]} scope={children.length ? placeMapScope(place.id) : undefined} maxZoom={15} label={children.length ? nl.place.childrenMapLabel(text.data.title) : nl.place.mapLabel(text.data.title)} />
         <p>{latitude}, {longitude}</p>
       </section>
       {bookingLinks.length > 0 && (
@@ -72,4 +91,10 @@ const travelInfo = await getTravelInfo(destinationText.data.travelInfo, text.dat
       {travelInfo && <BookingSidebar info={travelInfo} showAccommodationCollection={place.data.type !== 'accommodation'} />}
     </aside>
   </div>
+  {children.length > 0 && (
+    <section class="shell places place-children">
+      <h2>{nl.place.childrenHeading(text.data.title)}</h2>
+      <PlaceCards places={children} />
+    </section>
+  )}
 </Base>

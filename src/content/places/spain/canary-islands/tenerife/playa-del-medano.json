@@ -2,6 +2,7 @@
   "latitude": 28.0401609,
   "longitude": -16.5427988,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["el-medano"],
   "type": "beach",
   "mapIcon": "beach",
   "photos": [

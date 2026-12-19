@@ -32,8 +32,17 @@ test('photo-free pins render without broken images, and hotel links retain their
       assert.match(html, /class="place-hero place-hero-without-photo"/);
       assert.doesNotMatch(html, /class="photo-gallery"/);
       const match = html.match(/data-place="([^"]+)"/);
-      assert.ok(match);
-      assert.ok(!JSON.parse(match[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')).image);
+      if (match) {
+        assert.ok(!JSON.parse(match[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')).image);
+      } else {
+        const tileRoot = `${root}dist/map-data/nl/place-${data.placeId}/`;
+        const markers = globSync('20/**/*.json', { cwd: tileRoot }).flatMap((file) =>
+          json(tileRoot + file).groups.all.flatMap((group) => group.members ?? (group.place ? [group.place] : [])),
+        );
+        const marker = markers.find(({ url }) => url === `/ontdek/${data.slug}/`);
+        assert.ok(marker, `Missing map marker: ${data.placeId}`);
+        assert.ok(!marker.image);
+      }
     }
     if (place.type === 'accommodation') {
       assert.doesNotMatch(html, /class="sidebar-card accommodation-collection"/, `Unexpected accommodation collection link: ${data.slug}`);
@@ -84,6 +93,99 @@ test('collections render each grouped pin once, preserve fragments and use their
         if (item.anchor) assert.ok(html.includes(`id="${item.anchor}"`));
         assert.ok(!guide.body.includes(text.body.trim()), `Hotel details duplicated in collection: ${item.placeId}`);
       }
+    }
+  }
+});
+
+test('parent places display their localized children and a map scoped to those places', () => {
+  const children = [...places.entries()].filter(([, place]) => place.parentPlaceIds?.includes('la-orotava'));
+  assert.equal(children.length, 9);
+  const html = read(`${root}dist/ontdek/la-orotava/index.html`);
+  assert.match(html, /Ontdek plekken in en rond La Orotava/);
+  assert.match(html, /data-scope="place-la-orotava"/);
+  const cards = html.match(/<section class="shell places place-children">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(cards);
+  const tile = json(`${root}dist/map-data/nl/place-la-orotava/0/0/0.json`);
+  assert.equal(tile.groups.all.reduce((total, group) => total + group.count, 0), children.length + 1);
+  for (const [id] of children) {
+    const text = texts.find(({ data }) => data.placeId === id && data.locale === 'nl');
+    assert.ok(text);
+    assert.equal(cards.split(`data-place-url="/ontdek/${text.data.slug}/"`).length - 1, 1);
+    const childHtml = read(`${root}dist/ontdek/${text.data.slug}/index.html`);
+    assert.match(childHtml, /<a href="\/ontdek\/la-orotava\/">La Orotava<\/a>/);
+  }
+  const unrelated = read(`${root}dist/ontdek/ayuntamiento-de-la-orotava/index.html`);
+  assert.doesNotMatch(unrelated, /class="shell places place-children"/);
+  assert.doesNotMatch(unrelated, /data-scope="place-la-orotava"/);
+});
+
+test('location sidebars show associated areas without implying municipal boundaries', () => {
+  const sidebar = (slug) => {
+    const html = read(`${root}dist/ontdek/${slug}/index.html`);
+    const location = html.match(/<section id="location" class="sidebar-card location">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(location, `Missing location for ${slug}`);
+    return location;
+  };
+  const townHall = sidebar('ayuntamiento-de-la-orotava');
+  assert.match(townHall, /In en rond\s*<a href="\/ontdek\/la-orotava\/">La Orotava<\/a>\s*·\s*Tenerife/);
+  const beach = sidebar('playa-el-bollullo');
+  assert.match(beach, /In en rond\s*<a href="\/ontdek\/puerto-de-la-cruz\/">Puerto de la Cruz<\/a>\s+en\s+<a href="\/ontdek\/la-orotava\/">La Orotava<\/a>\s*·\s*Tenerife/);
+  const hotel = sidebar('viva-golf');
+  assert.match(hotel, /In en rond\s*<a href="\/ontdek\/port-de-alcudia\/">Port de Alcúdia<\/a>\s*·\s*Mallorca/);
+  const town = sidebar('la-orotava');
+  assert.match(town, /<p>\s*Tenerife\s*<\/p>/);
+  assert.doesNotMatch(town, /In en rond/);
+});
+
+test('La Orotava gallery does not repeat photos used on its place cards', () => {
+  const html = read(`${root}dist/ontdek/la-orotava/index.html`);
+  const gallery = html.match(/<section class="photo-gallery"[\s\S]*?<\/section>/)?.[0];
+  const cards = html.match(/<section class="shell places place-children">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(gallery && cards);
+  const sources = (section) => [...section.matchAll(/<img[^>]* src="(https:\/\/img\.vakantievibes\.be\/[^"]+)"/g)]
+    .map(([, src]) => new URL(src.replaceAll('&amp;', '&')).pathname);
+  const galleryPhotos = sources(gallery);
+  const cardPhotos = sources(cards);
+  assert.ok(galleryPhotos.length && cardPhotos.length);
+  assert.deepEqual(galleryPhotos.filter((photo) => cardPhotos.includes(photo)), []);
+});
+
+test('shared places and nested descendants appear once on each relevant town page and map', () => {
+  const findText = (id) => {
+    const entry = texts.find(({ data }) => data.placeId === id && data.locale === 'nl');
+    assert.ok(entry, `Missing text for ${id}`);
+    return entry.data;
+  };
+  for (const [parentId, childId] of [
+    ['la-orotava', 'playa-el-bollullo'], ['puerto-de-la-cruz', 'playa-el-bollullo'],
+    ['arta', 'cuevas-d-arta'], ['capdepera', 'cuevas-d-arta'],
+    ['alcudia', 'viva-golf'], ['port-de-alcudia', 'viva-golf'],
+    ['el-duque', 'playa-del-duque'], ['costa-adeje', 'playa-del-duque'],
+    ['la-caleta', 'playa-de-la-enramada'],
+    ['playa-de-las-americas', 'playa-de-las-vistas'], ['los-cristianos', 'playa-de-las-vistas'],
+  ]) {
+    const parent = findText(parentId);
+    const child = findText(childId);
+    const html = read(`${root}dist/ontdek/${parent.slug}/index.html`);
+    const cards = html.match(/<section class="shell places place-children">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(cards, `Missing cards for ${parentId}`);
+    assert.equal(cards.split(`data-place-url="/ontdek/${child.slug}/"`).length - 1, 1, `${childId} on ${parentId}`);
+    assert.ok(html.includes(`data-scope="place-${parentId}"`));
+    const tileRoot = `${root}dist/map-data/nl/place-${parentId}/`;
+    const markers = globSync('20/**/*.json', { cwd: tileRoot }).flatMap((file) =>
+      json(tileRoot + file).groups.all.flatMap((group) => group.members ?? (group.place ? [group.place] : [])),
+    );
+    assert.equal(markers.filter(({ url }) => url === `/ontdek/${child.slug}/`).length, 1, `${childId} on ${parentId} map`);
+  }
+  for (const [childId, parentIds] of [
+    ['playa-el-bollullo', ['la-orotava', 'puerto-de-la-cruz']],
+    ['cuevas-d-arta', ['arta', 'capdepera']],
+    ['playa-de-las-vistas', ['playa-de-las-americas', 'los-cristianos']],
+  ]) {
+    const html = read(`${root}dist/ontdek/${findText(childId).slug}/index.html`);
+    for (const parentId of parentIds) {
+      const parent = findText(parentId);
+      assert.ok(html.includes(`<a href="/ontdek/${parent.slug}/">${escapeHtml(parent.title)}</a>`));
     }
   }
 });

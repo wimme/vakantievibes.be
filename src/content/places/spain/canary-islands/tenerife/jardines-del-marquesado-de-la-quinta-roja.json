@@ -2,6 +2,7 @@
   "latitude": 28.3894313,
   "longitude": -16.5231362,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["la-orotava"],
   "type": "nature",
   "mapIcon": "tree",
   "photos": [

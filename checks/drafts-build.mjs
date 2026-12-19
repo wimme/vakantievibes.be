@@ -48,3 +48,23 @@ test('draft pages and their indexes are present only in draft-enabled builds', (
   }
   assert.ok(existsSync(join(dist, 'ontdek/masca/index.html')), 'Published places must remain available');
 });
+
+test('draft Santa Cruz sights appear on the city page and link back to it', { skip: !includeDrafts }, () => {
+  const slugs = [
+    'auditorio-de-tenerife', 'castillo-de-san-juan-bautista', 'parque-maritimo-cesar-manrique',
+    'palmetum', 'parque-garcia-sanabria', 'iglesia-de-la-concepcion-santa-cruz',
+    'san-francisco-de-asis-santa-cruz', 'mercado-nuestra-senora-de-africa', 'plaza-de-espana-santa-cruz',
+    'playa-de-las-teresitas',
+  ];
+  const city = readFileSync(join(dist, 'ontdek/santa-cruz-de-tenerife/index.html'), 'utf8');
+  const cards = city.match(/<section class="shell places place-children">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(cards);
+  const tile = JSON.parse(readFileSync(join(dist, 'map-data/nl/place-santa-cruz-de-tenerife/0/0/0.json'), 'utf8'));
+  assert.equal(tile.groups.all.reduce((count, group) => count + group.count, 0), slugs.length + 1);
+  for (const slug of slugs) {
+    assert.equal(cards.split(`data-place-url="/ontdek/${slug}/"`).length - 1, 1, `${slug} should appear once`);
+    const child = readFileSync(join(dist, `ontdek/${slug}/index.html`), 'utf8');
+    const location = child.match(/<section id="location" class="sidebar-card location">([\s\S]*?)<\/section>/)?.[1];
+    assert.match(location, /In en rond\s*<a href="\/ontdek\/santa-cruz-de-tenerife\/">Santa Cruz de Tenerife<\/a>\s*·\s*Tenerife/);
+  }
+});

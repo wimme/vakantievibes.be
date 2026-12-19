@@ -2,6 +2,7 @@
   "latitude": 28.0980917,
   "longitude": -16.7522277,
   "destinationId": "tenerife",
+  "parentPlaceIds": ["la-caleta"],
   "type": "beach",
   "mapIcon": "beach",
   "photos": []
