@@ -12,6 +12,15 @@ import '../styles/home.css';
 
 const { settings, places, featuredPlaces, featuredDestination, featuredDestinations, featuredGuides } = await getHome('nl');
 const homeCardImageSizes = '(max-width: 360px) calc(100vw - 40px), (max-width: 700px) calc(50vw - 29px), (max-width: 1240px) calc(33.3333vw - 48px), 366px';
+const themeImageSizes = '(max-width: 360px) calc(100vw - 40px), (max-width: 700px) calc(50vw - 28px), (max-width: 1000px) calc(33.3333vw - 42.667px), (max-width: 1240px) calc(25vw - 38px), 272px';
+const themes = nl.inspiration.themes.map((theme) => {
+  const image = settings.themeImages[theme.id];
+  if (!image) throw new Error(`Missing homepage image for theme "${theme.id}".`);
+  return { ...theme, image };
+});
+for (const id of Object.keys(settings.themeImages)) {
+  if (!themes.some((theme) => theme.id === id)) throw new Error(`Unknown homepage theme "${id}".`);
+}
 ---
 
 <Base title={nl.home.title} description={nl.home.description}>
@@ -49,6 +58,18 @@ const homeCardImageSizes = '(max-width: 360px) calc(100vw - 40px), (max-width: 7
         </div>
       </section>
     )}
+    <section class="home-themes" aria-labelledby="home-themes-heading">
+      <h2 id="home-themes-heading">{nl.home.themesHeading}</h2>
+      <p>{nl.home.themesIntro}</p>
+      <div class="home-theme-cards">
+        {themes.map((theme) => (
+          <a class="home-theme-card" href={`/inspiratie/${theme.slug}/`}>
+            <img src={proxyImageUrl(theme.image, 600)} srcset={proxyImageSrcset(theme.image)} sizes={themeImageSizes} alt="" width="800" height="600" loading="lazy" />
+            <span>{theme.title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   </div>
   <section id="places" class="home-inspiration" aria-labelledby="home-inspiration-heading">
     <div class="shell">

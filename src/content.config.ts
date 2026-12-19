@@ -24,6 +24,7 @@ const home = defineCollection({
     featuredDestinationIds: z.array(id),
     featuredPlaceIds: z.array(id),
     featuredGuideIds: z.array(z.string().min(1)),
+    themeImages: z.record(id, z.url()),
   }),
 });
 

@@ -73,6 +73,8 @@ export const nl = {
     mapLabel: 'Kaart met alle beschikbare plekken',
     mapLink: 'Bekijk de kaart',
     destinationLink: (name: string) => `Ontdek ${name}`,
+    themesHeading: 'Waar heb je zin in?',
+    themesIntro: 'Van een wandeling tot een vakantie: ontdek inspiratie op jouw manier.',
     inspirationEyebrow: 'Inspiratie voor onderweg',
     inspirationHeading: 'Laat je inspireren',
     inspirationIntro: 'Ontdek bijzondere plekken, bestemmingen en collecties voor je volgende reis.',

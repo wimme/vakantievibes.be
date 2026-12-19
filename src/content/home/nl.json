@@ -5,7 +5,16 @@
   "heroCaption": "Roques de García",
   "featuredDestinationId": "tenerife",
   "featuredDestinationIds": ["mallorca", "france"],
-  "featuredPlaceIds": ["erjos", "masca", "playa-de-los-guios"],
+  "featuredPlaceIds": ["la-orotava", "masca", "playa-de-los-guios"],
+  "themeImages": {
+    "family": "https://img.vakantievibes.be/IMG_0056.HEIC.jpg",
+    "travel-tips": "https://img.vakantievibes.be/IMG_6208.HEIC.jpg",
+    "road-trip": "https://img.vakantievibes.be/IMG_2540.JPG",
+    "accommodation": "https://img.vakantievibes.be/IMG_0666.HEIC.jpg",
+    "flight-holiday": "https://img.vakantievibes.be/IMG_8028.HEIC.jpg",
+    "walking": "https://img.vakantievibes.be/IMG_6338.HEIC.jpg",
+    "weekend": "https://img.vakantievibes.be/IMG_20190502_184605.JPG"
+  },
   "featuredGuideIds": [
     "spanje/canarische-eilanden/tenerife/tenerife-noord",
     "spanje/balearen/mallorca/mallorca-oost",
