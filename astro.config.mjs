@@ -66,6 +66,7 @@ export default defineConfig({
         copyFileSync(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
         writeFileSync(new URL('robots.txt', dir), `User-agent: *
 Allow: /
+Disallow: /system/
 Sitemap: ${new URL('/sitemap.xml', site).href}
 
 User-agent: MJ12bot
